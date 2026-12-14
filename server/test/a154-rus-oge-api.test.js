@@ -37,7 +37,8 @@ test("ОГЭ: сочинение 69/70 слов и изложение 69/70 сл
   e = await send(70, 70); r = await score(e.id); assert.equal(r.total, 7); assert.equal(r.joint, 13, "70 + 70 = 140");
   e = await send(70, 69); r = await score(e.id); assert.equal(r.total, 7); assert.equal(r.joint, 0, "70 + 69 = 139");
   e = await send(139, 0); r = await score(e.id); assert.equal(r.joint, 0, "изложение пустое, сочинение 139"); assert.equal(r.total, 7);
-  e = await send(140, 0); r = await score(e.id); assert.equal(r.joint, 13);
+  e = await send(140, 0); r = await score(e.id); assert.equal(r.joint, 0, "v154.1: изложение короче 70 слов не засчитывается");
+  e = await send(140, 70); r = await score(e.id); assert.equal(r.joint, 13);
   e = await send(100); assert.equal(e.izlWords, null, "не указали — правило не применяется"); r = await score(e.id); assert.equal(r.joint, 13);
   e = await send(100, "abc"); assert.equal(e.izlWords, null);
   // ИИ-заглушка: итог считает сервер по правилам

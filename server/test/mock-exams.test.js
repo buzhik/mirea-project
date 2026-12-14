@@ -78,7 +78,7 @@ test("частичные баллы: №8/№22 по позициям, №26/№
   assert.equal(MK.posPoints("35124", "35142"), 1, "две неверные позиции"); assert.equal(MK.posPoints("31524", "35142"), 0, "три и больше — 0");
   assert.equal(MK.posPoints("3514", "35142"), 0, "другая длина — 0"); assert.equal(MK.posPoints("", "35142"), 0);
   assert.equal(MK.twoPoints("12 34", "12 34"), 2); assert.equal(MK.twoPoints("12 35", "12 34"), 1); assert.equal(MK.twoPoints("11 34", "12 34"), 1);
-  assert.equal(MK.twoPoints("34 12", "12 34"), 0, "v154: перестановка не подтверждена критериями — 0"); assert.equal(MK.twoPoints("12", "12 34"), 1, "только первое число");
+  assert.equal(MK.twoPoints("34 12", "12 34"), 1, "v154.1: перестановка двух верных чисел — 1 балл"); assert.equal(MK.twoPoints("12", "12 34"), 1, "только первое число");
   assert.equal(MK.twoPoints("12 34 56", "12 34"), 0, "лишние числа"); assert.equal(MK.twoPoints("12;34", "12 34"), 2);
   const all = Object.fromEntries(MK.ESSAY.map((c) => [c.k, c.max]));
   assert.equal(MK.essayPoints(all), 22); assert.equal(MK.essayPoints({ ...all, "К1": 0 }), 22 - 1 - 3 - 2, "К1 = 0 обнуляет К2 и К3");

@@ -35,15 +35,18 @@ for (const year of [2026, 2027]) {
   });
   test(`ОГЭ ${year}: граница 139/140 слов в изложении и сочинении вместе; изложение пустое и непустое`, () => {
     const raw = { ...FULL, SK2: sk2 };
-    // изложение пустое (0 слов): сочинение 139 слов — ГК/ФК = 0, СК остаются; 140 — оцениваются
+    // изложение пустое (0 слов): сочинение 139 слов — ГК/ФК = 0, СК остаются
     let r = EC.applyRules("roge", raw, { words: 139, year, izlWords: 0 });
-    assert.equal(r.total, max, "СК не страдают"); assert.equal(r.joint, 0); assert.match(r.notes.join(" "), /139|140/);
-    r = EC.applyRules("roge", raw, { words: 140, year, izlWords: 0 }); assert.equal(r.joint, 13); assert.deepEqual(r.notes, []);
+    assert.equal(r.total, max, "СК не страдают"); assert.equal(r.joint, 0); assert.match(r.notes.join(" "), /меньше 70/);
+    // v154.1: изложение короче 70 слов не засчитывается — ГК/ФК = 0, даже если вместе набирается 140 слов и больше
+    r = EC.applyRules("roge", raw, { words: 140, year, izlWords: 0 }); assert.equal(r.joint, 0); assert.equal(r.total, max); assert.match(r.notes.join(" "), /меньше 70/);
     // изложение непустое: 70 + 69... → 139 (сочинение ровно 70 — не ноль по СК) и 140
     r = EC.applyRules("roge", raw, { words: 70, year, izlWords: 69 }); assert.equal(r.total, max); assert.equal(r.joint, 0);
     r = EC.applyRules("roge", raw, { words: 70, year, izlWords: 70 }); assert.equal(r.joint, 13);
-    r = EC.applyRules("roge", raw, { words: 100, year, izlWords: 39 }); assert.equal(r.joint, 0, "100 + 39 = 139");
-    r = EC.applyRules("roge", raw, { words: 100, year, izlWords: 40 }); assert.equal(r.joint, 13, "100 + 40 = 140");
+    r = EC.applyRules("roge", raw, { words: 100, year, izlWords: 39 }); assert.equal(r.joint, 0, "изложение 39 слов");
+    r = EC.applyRules("roge", raw, { words: 100, year, izlWords: 40 }); assert.equal(r.joint, 0, "v154.1: 100 + 40 = 140, но изложение короче 70");
+    r = EC.applyRules("roge", raw, { words: 100, year, izlWords: 69 }); assert.equal(r.joint, 0, "изложение 69 слов");
+    r = EC.applyRules("roge", raw, { words: 100, year, izlWords: 70 }); assert.equal(r.joint, 13, "изложение ровно 70 слов");
     // ГК не ставили вовсе — суммы нет
     assert.equal(EC.applyRules("roge", SK, { words: 100, year, izlWords: 10 }).joint, null);
   });

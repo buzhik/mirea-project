@@ -317,10 +317,22 @@ const DROP = {
   8: [/при \$a=\d+\$/, /при \$x=\d+\$/],
   11: [/Сначала цену повысили/, /Зарплату сотрудника повысили/],
 };
+// v154.1: образцы для этого решения строятся на своём генераторе случайных чисел с постоянным начальным значением,
+// поэтому состав каталога при каждой загрузке один и тот же. В v154 бралось 20 образцов через Math.random, и шаблон
+// №3 про цилиндр (запрещённый вид примерно в 42 % образцов) иногда удалялся: шаблонов ЕГЭ было то 635, то 634.
+const DROP_SAMPLES = 200;
+function seededRandom(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+}
 function dropTypes(EGE, n, res) {
   const before = EGE[n].length;
-  // шаблон убираем, если под запрещённый вид подходит больше половины его образцов (у некоторых шаблонов есть редкий «запасной» выход в другой тип)
-  EGE[n] = EGE[n].filter((g) => { let hit = 0; for (let i = 0; i < 20; i++) { let tk; try { tk = g(); } catch { return true; } if (res.some((re) => re.test(tk.text))) hit++; } return hit <= 10; });
+  const systemRandom = Math.random;
+  Math.random = seededRandom(20270000 + n);
+  try {
+    // шаблон убираем, если под запрещённый вид подходит больше половины его образцов (у некоторых шаблонов есть редкий «запасной» выход в другой тип)
+    EGE[n] = EGE[n].filter((g) => { let hit = 0; for (let i = 0; i < DROP_SAMPLES; i++) { let tk; try { tk = g(); } catch { return true; } if (res.some((re) => re.test(tk.text))) hit++; } return hit <= DROP_SAMPLES / 2; });
+  } finally { Math.random = systemRandom; }
   return before - EGE[n].length;
 }
 
