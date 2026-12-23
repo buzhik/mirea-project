@@ -1,0 +1,9 @@
+/* v113: шрифты с нашего сервера — браузер посетителя не обращается к Google (нет трансграничной передачи IP). Лицензия SIL OFL 1.1 — см. OFL-*.txt */
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 900;font-display:swap;src:url("/fonts/golos-text.woff") format("woff")}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url("/fonts/unbounded.woff") format("woff")}
+/* v127: Lora — книжный шрифт «Словаря» (русский язык). SIL OFL 1.1, см. OFL-Lora.txt */
+@font-face{font-family:"Lora";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/lora.woff") format("woff")}
+@font-face{font-family:"Lora";font-style:italic;font-weight:400 700;font-display:swap;src:url("/fonts/lora-italic.woff") format("woff")}
+/* v129: DejaVu Sans Mono — моноширинный шрифт «Терминала» (информатика). Свободная лицензия Bitstream Vera / DejaVu, см. LICENSE-DejaVu.txt */
+@font-face{font-family:"DejaVu Sans Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dejavu-mono.woff") format("woff")}
+@font-face{font-family:"DejaVu Sans Mono";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/dejavu-mono-bold.woff") format("woff")}

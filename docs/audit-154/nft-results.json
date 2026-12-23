@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-14T16:57:53.955Z",
+  "node": "v22.23.5",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpuCount": 2,
+  "thresholds": {
+    "target02": 70,
+    "limit02": 400,
+    "gen05": 400,
+    "an05": 400
+  },
+  "results": {
+    "nft02": {
+      "generations": 30,
+      "total_ms": 99.84,
+      "per_call_median_ms": 2.67,
+      "per_call_max_ms": 14.36,
+      "target_ms": 70,
+      "limit_ms": 400,
+      "target_met": false,
+      "limit_met": true
+    },
+    "nft02_direct": {
+      "total_ms": 20.95,
+      "limit_ms": 400,
+      "target_ms": 70,
+      "target_met": true
+    },
+    "nft05": {
+      "parallel_generation": 30,
+      "generation_batch_ms": 76.13,
+      "per_request_median_ms": 49.77,
+      "per_request_max_ms": 73.41,
+      "generation_errors": 0,
+      "analytics_students": 40,
+      "analytics_items": 24000,
+      "analytics_ms": 43.63,
+      "mixed_batch_ms": 86.02,
+      "mixed_errors": 0,
+      "limit_generation_ms": 400,
+      "limit_analytics_ms": 400,
+      "generation_limit_met": true,
+      "analytics_limit_met": true,
+      "mixed_limit_met": true
+    }
+  }
+}

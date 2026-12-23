@@ -1,0 +1,394 @@
+{
+  "env": {
+    "date": "2026-11-25T22:42:12.501Z",
+    "node": "v22.23.4",
+    "platform": "linux 6.18.44-fc-v880 x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpuCount": 2,
+    "memGb": 7.836,
+    "scorlyVersion": "153",
+    "packageVersion": "0.1.0",
+    "runs": 5,
+    "startRuns": 10,
+    "aiProvider": "mock"
+  },
+  "scenarios": {
+    "gen3800": {
+      "definition": "200 запросов «1 задание» на каждый из 19 номеров ЕГЭ профиль через bankAnswer (то же, что отвечает генератору без ИИ)",
+      "count": 3800,
+      "total_ms": {
+        "n": 5,
+        "median": 2281.401,
+        "p95": 3537.982,
+        "min": 2151.601,
+        "max": 3537.982,
+        "mean": 2522.761
+      },
+      "per_call_ms": {
+        "n": 19000,
+        "median": 0.599,
+        "p95": 1.24,
+        "min": 0.126,
+        "max": 10.35,
+        "mean": 0.663
+      },
+      "runs": [
+        {
+          "total_ms": 2281.401,
+          "got": 3800
+        },
+        {
+          "total_ms": 2253.89,
+          "got": 3800
+        },
+        {
+          "total_ms": 2151.601,
+          "got": 3800
+        },
+        {
+          "total_ms": 2388.932,
+          "got": 3800
+        },
+        {
+          "total_ms": 3537.982,
+          "got": 3800
+        }
+      ]
+    },
+    "repeats2850": {
+      "definition": "один репетитор получает по 150 заданий на каждый из 19 номеров (одним по одному запросу); повтор — задание, текст и чертёж которого уже выдавались этому репетитору",
+      "count": 2850,
+      "runs": [
+        {
+          "total": 2850,
+          "repeats": 0,
+          "share_pct": 0,
+          "byN": {}
+        },
+        {
+          "total": 2850,
+          "repeats": 2,
+          "share_pct": 0.07,
+          "byN": {
+            "5": 2
+          }
+        },
+        {
+          "total": 2850,
+          "repeats": 0,
+          "share_pct": 0,
+          "byN": {}
+        },
+        {
+          "total": 2850,
+          "repeats": 2,
+          "share_pct": 0.07,
+          "byN": {
+            "5": 2
+          }
+        },
+        {
+          "total": 2850,
+          "repeats": 0,
+          "share_pct": 0,
+          "byN": {}
+        }
+      ],
+      "share_pct": {
+        "n": 5,
+        "median": 0,
+        "p95": 0.07,
+        "min": 0,
+        "max": 0.07,
+        "mean": 0.028
+      }
+    },
+    "control380": {
+      "definition": "380 заданий (19 × 20); ответ засчитан = собственный ключ проходит sameAnswer",
+      "runs": [
+        {
+          "generated": 380,
+          "withAnswer": 380,
+          "withFigure": 132,
+          "autoCheckable": 240,
+          "ownKeyAccepted": 240,
+          "rejectedNums": [],
+          "gen_ms": 109.658919
+        },
+        {
+          "generated": 380,
+          "withAnswer": 380,
+          "withFigure": 132,
+          "autoCheckable": 240,
+          "ownKeyAccepted": 240,
+          "rejectedNums": [],
+          "gen_ms": 97.068961
+        },
+        {
+          "generated": 380,
+          "withAnswer": 380,
+          "withFigure": 132,
+          "autoCheckable": 240,
+          "ownKeyAccepted": 240,
+          "rejectedNums": [],
+          "gen_ms": 82.983899
+        },
+        {
+          "generated": 380,
+          "withAnswer": 380,
+          "withFigure": 130,
+          "autoCheckable": 240,
+          "ownKeyAccepted": 240,
+          "rejectedNums": [],
+          "gen_ms": 62.965102
+        },
+        {
+          "generated": 380,
+          "withAnswer": 380,
+          "withFigure": 127,
+          "autoCheckable": 240,
+          "ownKeyAccepted": 240,
+          "rejectedNums": [],
+          "gen_ms": 93.402948
+        }
+      ],
+      "gen_ms": {
+        "n": 5,
+        "median": 93.403,
+        "p95": 109.659,
+        "min": 62.965,
+        "max": 109.659,
+        "mean": 89.216
+      }
+    },
+    "control95": {
+      "definition": "95 заданий (19 × 5)",
+      "runs": [
+        {
+          "generated": 95,
+          "withAnswer": 95,
+          "withFigure": 34,
+          "autoCheckable": 60,
+          "ownKeyAccepted": 60,
+          "rejectedNums": [],
+          "gen_ms": 23.357655
+        },
+        {
+          "generated": 95,
+          "withAnswer": 95,
+          "withFigure": 34,
+          "autoCheckable": 60,
+          "ownKeyAccepted": 60,
+          "rejectedNums": [],
+          "gen_ms": 24.525618
+        },
+        {
+          "generated": 95,
+          "withAnswer": 95,
+          "withFigure": 33,
+          "autoCheckable": 60,
+          "ownKeyAccepted": 60,
+          "rejectedNums": [],
+          "gen_ms": 19.756685
+        },
+        {
+          "generated": 95,
+          "withAnswer": 95,
+          "withFigure": 30,
+          "autoCheckable": 60,
+          "ownKeyAccepted": 60,
+          "rejectedNums": [],
+          "gen_ms": 13.191012
+        },
+        {
+          "generated": 95,
+          "withAnswer": 95,
+          "withFigure": 32,
+          "autoCheckable": 60,
+          "ownKeyAccepted": 60,
+          "rejectedNums": [],
+          "gen_ms": 18.992397
+        }
+      ],
+      "gen_ms": {
+        "n": 5,
+        "median": 19.757,
+        "p95": 24.526,
+        "min": 13.191,
+        "max": 24.526,
+        "mean": 19.965
+      }
+    },
+    "control2604": {
+      "definition": "2 604 задания (19 × 137, до 2 604); разбивка по признакам",
+      "runs": [
+        {
+          "generated": 2604,
+          "withAnswer": 2604,
+          "withFigure": 901,
+          "autoCheckable": 1656,
+          "ownKeyAccepted": 1656,
+          "rejectedNums": [],
+          "gen_ms": 1316.379454
+        },
+        {
+          "generated": 2604,
+          "withAnswer": 2604,
+          "withFigure": 904,
+          "autoCheckable": 1656,
+          "ownKeyAccepted": 1656,
+          "rejectedNums": [],
+          "gen_ms": 1309.549497
+        },
+        {
+          "generated": 2604,
+          "withAnswer": 2604,
+          "withFigure": 905,
+          "autoCheckable": 1656,
+          "ownKeyAccepted": 1656,
+          "rejectedNums": [],
+          "gen_ms": 1236.960343
+        },
+        {
+          "generated": 2604,
+          "withAnswer": 2604,
+          "withFigure": 901,
+          "autoCheckable": 1656,
+          "ownKeyAccepted": 1656,
+          "rejectedNums": [],
+          "gen_ms": 1195.544694
+        },
+        {
+          "generated": 2604,
+          "withAnswer": 2604,
+          "withFigure": 911,
+          "autoCheckable": 1656,
+          "ownKeyAccepted": 1656,
+          "rejectedNums": [],
+          "gen_ms": 1183.801796
+        }
+      ],
+      "gen_ms": {
+        "n": 5,
+        "median": 1236.96,
+        "p95": 1316.379,
+        "min": 1183.802,
+        "max": 1316.379,
+        "mean": 1248.447
+      }
+    },
+    "findAnalog": {
+      "definition": "runSolve({action:'find'}) без нейросети по 260 заданиям каталога без чертежа (выборка детерминированная, seed 154), ms на запрос",
+      "tasks": 260,
+      "found": 260,
+      "sameExamAndNumber": 240,
+      "per_call_ms": {
+        "n": 1300,
+        "median": 10.094,
+        "p95": 19.668,
+        "min": 1.261,
+        "max": 53.074,
+        "mean": 11.105
+      },
+      "runs": [
+        {
+          "median": 10.477,
+          "p95": 21.872
+        },
+        {
+          "median": 9.913,
+          "p95": 17.649
+        },
+        {
+          "median": 10.073,
+          "p95": 19.084
+        },
+        {
+          "median": 10.175,
+          "p95": 22.452
+        },
+        {
+          "median": 9.7,
+          "p95": 17.33
+        }
+      ],
+      "reference_from_vkr_ms": {
+        "median": 10.5,
+        "p95": 17.5
+      }
+    },
+    "sameAnswer": {
+      "definition": "каждое автопроверяемое задание сравнивается со своим ключом 5 раз; 7 замеров после прогрева (как scripts/bench_same_answer.mjs)",
+      "items": 40575,
+      "calls_per_run": 202875,
+      "us_per_call": {
+        "n": 7,
+        "median": 1.08,
+        "p95": 1.303,
+        "min": 1.017,
+        "max": 1.303,
+        "mean": 1.155
+      },
+      "runs_us": [
+        1.276,
+        1.262,
+        1.303,
+        1.017,
+        1.08,
+        1.079,
+        1.069
+      ]
+    },
+    "variantAndHw": {
+      "definition": "«После»: полный вариант из 19 заданий через POST /api/ai и выдача ДЗ из случайных заданий (19 номеров) через POST /api/hw, HTTP на localhost, mock-ИИ; первые 2 запроса — прогрев",
+      "variant_ms": {
+        "n": 18,
+        "median": 9.727,
+        "p95": 44.574,
+        "min": 6.1,
+        "max": 44.574,
+        "mean": 13.765
+      },
+      "hw_ms": {
+        "n": 18,
+        "median": 4.173,
+        "p95": 11.712,
+        "min": 2.754,
+        "max": 11.712,
+        "mean": 4.953
+      },
+      "ok": {
+        "variant": 20,
+        "hw": 20,
+        "of": 20
+      },
+      "before": "НЕ ИЗМЕРЕНО: прежнего режима ручного подбора в коде нет; время «до» (составление вручную репетитором) нужно измерять с репетиторами хронометражем."
+    },
+    "coldStart": {
+      "definition": "от spawn «node src/server.js» (пустая база, mock) до первого ответа 200 на /api/health, опрос каждые 5 мс",
+      "runs": 10,
+      "failed": 0,
+      "ms": {
+        "n": 10,
+        "median": 2393.183,
+        "p95": 3815.511,
+        "min": 1806.96,
+        "max": 3815.511,
+        "mean": 2552.762
+      },
+      "runs_ms": [
+        2882.431,
+        3443.551,
+        2393.183,
+        3815.511,
+        2570.101,
+        1806.96,
+        2095.231,
+        2019.056,
+        2061.045,
+        2440.555
+      ]
+    }
+  },
+  "notes": []
+}

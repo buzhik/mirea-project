@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Опрос — Scorly</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5A46DE">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>/* v153: тема как в приложении: сохранённая, иначе системная */try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/survey.css">
+</head>
+<body class="sv">
+<a class="sv-skip" href="#sv">К опросу</a>
+<header class="hero"><div class="in"><a class="logo" href="/"><img src="/icons/icon.svg" alt="">Scorly</a><a class="back" href="/">← На сайт</a></div></header>
+<main class="wrap sv-wrap">
+  <div id="svPrev" class="sv-prev" hidden>Предпросмотр: ответы не сохраняются и промокод не выдаётся.</div>
+  <section id="sv" class="card sv-card" aria-busy="true" aria-label="Опрос">
+    <div class="sv-load" role="status"><i></i><i></i><i></i><span class="sv-sr">Загружаю опрос…</span></div>
+  </section>
+  <p class="foot"><a href="/legal/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+</main>
+<div id="svLive" class="sv-sr" aria-live="polite" aria-atomic="true"></div>
+<noscript><p style="text-align:center;padding:20px">Для прохождения опроса нужен включённый JavaScript.</p></noscript>
+<script src="/js/survey-page.js" defer></script>
+</body>
+</html>

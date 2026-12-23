@@ -1,0 +1,18 @@
+{
+  "name": "tutor-journal-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Журнал репетитора — сервер (без внешних зависимостей)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "AI_PROVIDER=mock DEMO_BILLING=1 node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-force-exit test/v149.test.js test/ai-yandex-151.test.js test/answers-152.test.js test/photos-2027.test.js test/api.test.js test/security.test.js test/oge15.test.js test/math141.test.js test/math144.test.js test/fipi.test.js test/groups.test.js test/robokassa.test.js test/help.test.js test/base.test.js test/call.test.js test/rus.test.js test/parent.test.js test/inf.test.js test/inf-oge.test.js test/essay.test.js test/mock-exams.test.js test/tutorpage.test.js test/invite.test.js test/level.test.js test/board-variant.test.js test/inf-ai.test.js test/qa135.test.js test/oge-rus-mock.test.js test/forecast.test.js test/subjects.test.js test/inf-files.test.js test/analytics.test.js test/oral.test.js test/math145.test.js test/v150-bank.test.js test/v150-achieve.test.js test/v150-level.test.js test/p1-151.test.js test/p2-151.test.js test/p3-151.test.js test/survey.test.js test/promo-groups.test.js test/a154-*.test.js",
+    "test:security": "node --disable-warning=ExperimentalWarning --test test/security.test.js",
+    "cli": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/cli.js",
+    "e2e": "node ../e2e/run.mjs"
+  }
+}

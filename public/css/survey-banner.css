@@ -1,0 +1,25 @@
+/* v153. Плашка опроса под шапкой приложения: на всю ширину контента (как <main>: 920px в index.html, 1120px в app.css), градиент Scorly. */
+.svb-slot{max-width:1120px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.svb-slot[hidden]{display:none}
+.svb{display:flex;align-items:center;gap:12px;padding:10px 6px 10px 14px;border-radius:18px;color:#fff;background:linear-gradient(118deg,#4630CF 0%,#5A46DE 42%,#2F6BEA 100%);box-shadow:0 10px 26px -14px rgba(58,48,170,.75);position:relative;overflow:hidden}
+:root[data-theme="dark"] .svb{background:linear-gradient(118deg,#3B2AB0 0%,#4A38C9 45%,#2459BF 100%);box-shadow:0 10px 26px -14px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.12)}
+.svb::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 120px at 8% -40%,rgba(255,255,255,.22),transparent 70%)}
+.svb-ic{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);position:relative}
+.svb-tx{flex:1 1 auto;min-width:0;margin:0;font-size:14.5px;line-height:1.35;font-weight:600;position:relative;overflow-wrap:anywhere}
+.svb-go{flex:0 0 auto;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:12px;background:#fff;color:#4630CF;font:700 14px "Golos Text",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 4px 12px -6px rgba(10,5,70,.6);transition:transform .15s,box-shadow .15s}
+.svb-go:hover{transform:translateY(-1px);box-shadow:0 8px 16px -8px rgba(10,5,70,.7)}
+.svb-go:active{transform:none}
+.svb .svb-x{flex:0 0 auto;position:relative;width:44px;height:44px;min-height:44px;padding:0;margin:0;border:0;border-radius:14px;background:transparent;color:#fff;opacity:.85;display:grid;place-items:center;cursor:pointer}
+.svb .svb-x:hover{background:rgba(255,255,255,.18);opacity:1;border:0}
+.svb a:focus-visible,.svb .svb-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:560px){
+ .svb{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;grid-template-areas:"ic tx x" "go go go";gap:8px 10px;padding:12px 6px 12px 12px;align-items:start}
+ .svb-ic{grid-area:ic}.svb-tx{grid-area:tx;padding-top:2px}.svb .svb-x{grid-area:x;margin-top:-4px;justify-self:end}
+ .svb-go{grid-area:go;min-height:44px;margin-right:6px}
+}
+.svb-slot.svb-new .svb{animation:svbIn .45s cubic-bezier(.2,.9,.3,1) both}
+.svb-slot.svb-out .svb{animation:svbOut .24s ease-in both}
+@keyframes svbIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes svbOut{to{opacity:0;transform:translateY(-8px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.svb-slot.svb-new .svb,.svb-slot.svb-out .svb{animation:none}.svb-go{transition:none}}
+@media print{.svb-slot{display:none}}

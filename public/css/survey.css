@@ -1,0 +1,166 @@
+/* v153. Страница опроса /survey.html — поверх site.css (шапка .hero, карточка .card, кнопки, переменные тем). */
+body.sv{background:var(--bg);overflow-x:hidden;--svg1:var(--ac);--svg2:var(--ac2)}
+:root[data-theme="dark"] body.sv{--svg1:#6A49E6;--svg2:#2C6FD6} /* в тёмной теме белый текст на светлом градиенте --ac читался плохо */
+.sv-card button:not(.sec):not(.sv-link),.sv-card a.btn:not(.sec){background:linear-gradient(120deg,var(--svg1),var(--svg2));color:#fff}
+.sv .hero{padding-bottom:76px}
+.sv .hero .in,.sv-wrap{max-width:720px}
+.sv-wrap{margin:-52px auto 40px;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
+.sv-card{padding:26px 28px 28px;min-height:220px;overflow-wrap:anywhere;position:relative}
+.sv-card h1{font:600 clamp(20px,5.2vw,26px)/1.25 Unbounded,"Golos Text",sans-serif;margin:0 0 12px;text-wrap:balance;outline:none}
+.sv-card h2{font:700 15px/1.3 "Golos Text",sans-serif;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.sv-card :focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:2px;border-radius:8px}
+.sv-card h1:focus{outline:none}
+.sv-skip{position:absolute;left:-999px;top:8px;z-index:10;background:var(--card);color:var(--ac);padding:8px 12px;border-radius:10px}
+.sv-skip:focus{left:8px}
+.sv-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sv-fade{animation:svIn .28s ease-out both}
+@keyframes svIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sv-prev{max-width:720px;margin:0 auto 10px;background:#FFF3C4;color:#5b4500;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;text-align:center}
+.sv-prev[hidden]{display:none}
+.foot a{color:var(--mut)}
+
+/* загрузка */
+.sv-load{display:grid;gap:12px}
+.sv-load i{display:block;height:20px;border-radius:10px;background:linear-gradient(90deg,var(--acl),color-mix(in srgb,var(--ac) 14%,var(--acl)),var(--acl));background-size:200% 100%;animation:svSh 1.3s linear infinite}
+.sv-load i:nth-child(1){width:60%;height:28px}.sv-load i:nth-child(3){width:80%}
+@keyframes svSh{to{background-position:-200% 0}}
+
+/* старт */
+.sv-eyebrow{margin:0 0 8px;font:700 12px/1 "Golos Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.sv-intro{margin:0 0 16px;white-space:pre-line;color:var(--tx);font-size:16px}
+.sv-lead{margin:0 0 18px;color:var(--mut);font-size:16px}
+.sv-facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 18px;padding:0}
+.sv-facts li{background:var(--acl);color:var(--ac);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
+.sv-gift,.sv-note{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.sv-gift{background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 14%,var(--card)),color-mix(in srgb,var(--ac2) 14%,var(--card)));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--bd));font-size:15px}
+.sv-note{background:var(--bg);border:1px solid var(--bd);color:var(--mut)}
+.sv-gift svg,.sv-note svg,.sv-notice h2 svg{flex:0 0 auto;width:20px;height:20px;color:var(--ac)}
+.sv-notice{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.sv-notice ul{margin:0;padding-left:20px;font-size:14px;color:var(--mut)}
+.sv-notice li{margin:4px 0}
+.sv-small{margin:8px 0 0;font-size:13px;color:var(--mut);line-height:1.45}
+.sv-consent{margin:0 0 16px}
+.sv-chk{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);font-size:14.5px;font-weight:500;cursor:pointer;position:relative;color:var(--tx)}
+.sv-chk:has(input:checked){border-color:var(--ac);background:var(--acl)}
+.sv-chk:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:2px}
+.sv-err{margin:12px 0 0;padding:10px 13px;border-radius:12px;background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);font-size:14.5px;font-weight:600}
+.sv-err[hidden]{display:none}
+
+/* кнопки */
+.sv-card button,.sv-card a.btn{min-height:48px;padding:13px 20px;font-size:15.5px;white-space:nowrap}
+.sv-card button.sec,.sv-card a.btn.sec{border:1.5px solid color-mix(in srgb,var(--ac) 28%,var(--bd))}
+.sv-card button.sec:hover,.sv-card a.btn.sec:hover{background:color-mix(in srgb,var(--ac) 16%,var(--acl))}
+.sv-card button:not(:disabled):not(.sec):not(.sv-link):hover,.sv-card a.btn:not(.sec):hover{filter:brightness(1.07)}
+.sv-card button[aria-disabled="true"]{opacity:.55}
+.sv-card button.sv-next.sv-skip-b{background:var(--acl);color:var(--ac)}
+.sv-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.sv-actions-c{justify-content:center;margin:14px 0 4px}
+.sv-go{width:100%}
+.sv-actions .sv-go{flex:1 1 auto}
+.sv-link{background:none!important;color:var(--ac)!important;padding:8px 4px!important;min-height:44px!important;font-weight:600!important;font-size:14px!important;text-decoration:underline}
+
+/* прогресс и вопрос */
+.sv-prog{margin:0 0 20px}
+.sv-prog-t{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600;color:var(--mut);margin-bottom:8px}
+.sv-bar{height:8px;border-radius:99px;background:var(--acl);overflow:hidden}
+.sv-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .35s ease;min-width:8px}
+.sv-sec{margin:0 0 6px;font:700 12px/1.3 "Golos Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.sv-card h1.sv-qt{white-space:pre-line;font:700 clamp(18px,4.8vw,22px)/1.35 "Golos Text",system-ui,sans-serif;letter-spacing:-.005em}
+.sv-req{color:var(--bad)}
+.sv-hint{margin:-4px 0 14px;color:var(--mut);font-size:14.5px;white-space:pre-line}
+.sv-q .sv-qt{margin-bottom:14px}
+.sv-q .sv-hint+*{margin-top:0}
+
+/* варианты */
+.sv-opts{display:grid;gap:8px;min-width:0}
+.sv-opt,.sv-chk{-webkit-tap-highlight-color:transparent}
+.sv-opt{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;min-height:50px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);font-size:15.5px;font-weight:500;line-height:1.4;cursor:pointer;position:relative;color:var(--tx);transition:border-color .15s,background .15s,box-shadow .15s}
+.sv-opt:hover,.sv-chk:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.sv-opt.on{border-color:var(--ac);background:var(--acl);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 14%,transparent)}
+.sv-opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:2px}
+.sv-tx{flex:1;min-width:0;padding-top:1px}
+.sv-vh{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none;left:14px;top:14px}
+.sv-mk{flex:0 0 auto;width:22px;height:22px;margin-top:0;border:2px solid color-mix(in srgb,var(--mut) 55%,var(--bd));border-radius:50%;background:var(--card);position:relative;transition:border-color .15s,background .15s}
+.sv-mk-c{border-radius:7px}
+.sv-opt.on .sv-mk,.sv-chk input:checked~.sv-mk{border-color:var(--svg1);background:var(--svg1)}
+.sv-opt.on .sv-mk::after,.sv-chk input:checked~.sv-mk::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.sv-opt:not(.on) .sv-mk:not(.sv-mk-c){background:var(--card)}
+.sv-opt.on .sv-mk:not(.sv-mk-c)::after{left:6px;top:6px;width:6px;height:6px;border:0;border-radius:50%;background:#fff;transform:none}
+
+/* шкала */
+.sv-scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;min-width:0}
+.sv-sc{display:block;margin:0;position:relative;cursor:pointer}
+.sv-sc-n{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);font:700 16px "Golos Text",sans-serif;color:var(--tx);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.sv-sc:hover .sv-sc-n{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.sv-sc.on .sv-sc-n{background:linear-gradient(120deg,var(--svg1),var(--svg2));border-color:transparent;color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px -6px var(--ac)}
+.sv-sc .sv-vh{left:50%;top:50%}
+.sv-sc:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:2px;border-radius:12px}
+.sv-ends{display:flex;justify-content:space-between;gap:16px;margin-top:8px;font-size:13px;color:var(--mut)}
+.sv-ends span:last-child{text-align:right}
+.sv-legend{margin:0 0 6px;font-size:13.5px;color:var(--mut)}.sv-legend b{color:var(--tx)}
+.sv-matrix{display:grid;gap:0}
+.sv-mrow{padding:12px 0;border-top:1px solid var(--bd);display:grid;gap:8px;min-width:0}
+.sv-mlab{font-weight:600;font-size:15px;line-height:1.35}
+.sv-mrow .sv-sc-n{min-height:44px}
+@media (min-width:660px){
+ .sv-mrow{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:16px;align-items:center}
+}
+
+/* число и текст */
+.sv-numwrap{display:flex;align-items:center;gap:12px;max-width:340px}
+.sv-numwrap input{max-width:200px}
+.sv-unit{font-weight:600;color:var(--mut)}
+.sv-textwrap{position:relative}
+.sv-card input.sv-in,.sv-card textarea.sv-in{width:100%;font:500 17px/1.4 "Golos Text",sans-serif;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:13px 14px;min-height:50px;animation:none;resize:vertical;display:block}
+.sv-card input.sv-in:focus,.sv-card textarea.sv-in:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.sv-cnt{display:block;text-align:right;font-size:12.5px;color:var(--mut);margin-top:5px;font-variant-numeric:tabular-nums}
+.sv-cnt.warn{color:var(--bad)}
+
+/* навигация */
+.sv-nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px}
+.sv-nav .sv-next,.sv-nav .sv-go{flex:1 1 auto;width:auto;white-space:normal}
+.sv-nav .sv-back{flex:0 0 auto}
+.sv-below{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;min-height:28px}
+.sv-below .sv-small{margin:0}
+
+/* сообщения и «спасибо» */
+.sv-msg{text-align:center;padding:6px 0}
+.sv-msg .sv-actions{justify-content:center;margin-top:14px}
+.sv-msg .sv-note,.sv-msg .sv-promo{text-align:left}
+.sv-ico{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--acl);color:var(--ac)}
+.sv-ico.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok);animation:svPop .5s cubic-bezier(.2,1.4,.4,1) both}
+.sv-ico.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.sv-ico-i{width:30px;height:30px}
+@keyframes svPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.sv-promo{margin:6px 0 16px;padding:18px 16px 16px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 12%,var(--card)),color-mix(in srgb,var(--ac2) 14%,var(--card)));border:1px solid color-mix(in srgb,var(--ac) 35%,var(--bd))}
+.sv-promo-h{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--tx);margin-bottom:12px;text-align:center}
+.sv-promo-h svg{flex:0 0 auto;width:22px;height:22px;color:var(--ac)}
+.sv-code{font:700 clamp(14px,4.7vw,32px)/1.2 Unbounded,"Golos Text",sans-serif;letter-spacing:.04em;text-align:center;padding:16px 10px;border:2px dashed var(--ac);border-radius:16px;background:var(--card);color:var(--ac);user-select:all;-webkit-user-select:all;white-space:nowrap;overflow:hidden}
+.sv-copied{flex:1 0 100%;text-align:center;font-size:13.5px;font-weight:600;color:var(--ok);min-height:20px}
+.sv-copied:empty{display:none}
+.sv-promo .sv-small{text-align:center}
+button.sec.on{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+
+@media (max-width:480px){
+ .sv-card{padding:18px 16px 20px;border-radius:18px}
+ .sv-wrap{margin-top:-56px}
+ .sv-opt{padding:11px 12px}
+ .sv-nav .sv-back{padding-left:14px;padding-right:14px}
+ .sv-actions .btn,.sv-actions button{flex:1 1 auto}
+ .sv-actions-c{flex-direction:column;align-items:stretch}
+ .sv-actions-c .btn,.sv-actions-c button{width:100%}
+}
+@media (max-width:340px){.sv-scale{grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:5px}}
+@media (min-width:1100px){.sv-card{padding:32px 36px 34px}.sv-card h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){
+ .sv-fade,.sv-ico.ok,.sv-load i{animation:none!important}
+ .sv-bar i,.sv-opt,.sv-sc-n,.sv-mk{transition:none!important}
+}
+
+/* v153: сворачиваемое уведомление о данных */
+details.sv-notice>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:0}
+details.sv-notice>summary::-webkit-details-marker{display:none}
+details.sv-notice>summary::after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .2s}
+details.sv-notice[open]>summary::after{transform:rotate(180deg)}
+details.sv-notice>summary svg{flex:0 0 auto;width:20px;height:20px;color:var(--ac)}
+details.sv-notice[open]>summary{margin-bottom:8px}

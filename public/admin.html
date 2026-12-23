@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Управление — Scorly</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5A46DE">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script src="/js/blocked.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/admin-surveys.css">
+<link rel="stylesheet" href="/css/admin-promos.css">
+<style>
+.hero .in,.wrap{max-width:1180px}
+.hero h1{color:#fff;margin:18px 0 0;font-size:26px}
+.hero .hs{color:rgba(255,255,255,.85);margin:4px 0 0;font-size:15px}
+.hero .top{max-width:1180px;margin:0 auto}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.kp div{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(40,30,120,.06)}
+.kp b{display:block;font:600 24px/1.2 Unbounded,system-ui;margin-top:4px}
+.kp span{font-size:13px;color:var(--mut)}
+.kp .hot{border-color:var(--ac);background:linear-gradient(160deg,var(--card) 50%,color-mix(in srgb,var(--ac) 12%,var(--card)))}
+.kp .hot b{color:var(--ac)}
+nav.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:6px;margin-bottom:14px;box-shadow:0 10px 30px rgba(40,30,120,.06)}
+nav.tb a{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:9px 10px;border-radius:13px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;line-height:1.25;text-align:center}
+@media(max-width:820px){nav.tb{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;border-radius:16px}nav.tb a{padding:8px 6px;font-size:14px;border-radius:11px}}
+@media(max-width:480px){nav.tb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav.tb a:hover{background:var(--acl);color:var(--ac)}
+nav.tb a.on{background:linear-gradient(120deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 8px 20px rgba(70,48,207,.3)}
+nav.tb .cnt{flex:none;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:#E5484D;color:#fff;font-size:12px;line-height:1;display:inline-grid;place-items:center}
+nav.tb .cnt[hidden]{display:none}
+nav.tb .cnt.gr{background:var(--mut)}
+nav.tb a.on .cnt{background:#fff;color:var(--ac)}
+.card{padding:20px}
+.card h2{margin:0 0 4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 12px}
+.bar input,.bar select,.f input,.f select,.f textarea{padding:10px 12px;border-radius:12px;border:1px solid var(--bd);font:inherit;font-size:15px;background:var(--bg);color:inherit}
+.bar input{flex:1;min-width:200px}
+.seg{display:inline-flex;background:var(--acl);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{background:transparent;color:var(--mut);padding:8px 12px;font-size:14px;border-radius:10px;font-weight:600}
+.seg button.on{background:var(--card);color:var(--ac);box-shadow:0 2px 8px rgba(40,30,120,.12)}
+.tw{overflow-x:auto;border-radius:16px;border:1px solid var(--bd)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:var(--acl);font-weight:700}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n b{font-size:15px}td.n small{color:var(--mut)}
+tbody tr.cl{cursor:pointer}
+tbody tr:hover td{background:color-mix(in srgb,var(--acl) 45%,transparent)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--acl);color:var(--ac);vertical-align:middle}
+.pill.free{background:color-mix(in srgb,var(--mut) 14%,var(--card));color:var(--mut)}
+.pill.ultima{background:linear-gradient(120deg,#5a46de,#2f6bea);color:#fff}.pill.max{background:linear-gradient(120deg,#c24cd8,#3b27b8);color:#fff}
+.pill.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok)}
+.pill.adm{background:#1B1840;color:#fff}
+.zero{color:#b5b7cc}
+.err{padding:16px;border-radius:16px;background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+.empty{padding:34px 16px;text-align:center;color:var(--mut)}
+.empty b{display:block;font-size:17px;color:var(--tx);margin-bottom:4px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1 "Golos Text",sans-serif;border-radius:11px;padding:10px 14px;cursor:pointer;border:1px solid transparent;text-decoration:none}
+.b.pr{background:linear-gradient(120deg,var(--ac),var(--ac2));color:#fff}
+.b.sc{background:var(--acl);color:var(--ac)}
+.b.gh{background:transparent;border-color:var(--bd);color:var(--tx)}
+.b.dn{background:transparent;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--bd))}
+.b.dnf{background:var(--bad);color:#fff}
+.b.ok{background:var(--ok);color:#fff}
+.b.sm{padding:7px 10px;font-size:13px;border-radius:9px}
+.rq{display:grid;gap:10px}
+.rc{border:1px solid var(--bd);border-radius:18px;padding:16px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;min-width:0;gap:12px 18px;align-items:center}
+.rc.new{border-color:color-mix(in srgb,var(--ac) 45%,var(--bd));box-shadow:0 10px 26px rgba(70,48,207,.10)}
+.rc .who{font-weight:700;font-size:16px;word-break:break-all}
+.rc .meta{font-size:13px;color:var(--mut);margin-top:2px}
+.rc .note{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--bg);font-size:14px;overflow-wrap:anywhere}
+.rc>*{min-width:0}.rc .meta{overflow-wrap:anywhere}
+.rc .act{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.rc .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.dchips{display:inline-flex;gap:4px;flex-wrap:wrap}
+.dchips button{background:var(--bg);color:var(--tx);border:1px solid var(--bd);padding:6px 10px;font-size:13px;border-radius:9px;font-weight:600}
+.dchips button.on{background:var(--acl);color:var(--ac);border-color:var(--ac)}
+.dchips input{width:74px;padding:6px 8px;border-radius:9px;border:1px solid var(--bd);font:inherit;font-size:13px;background:var(--bg);color:inherit}
+@media(max-width:720px){.rc{grid-template-columns:minmax(0,1fr)}.rc .act,.rc .row{align-items:stretch;justify-content:flex-start}}
+/* карточка пользователя */
+.dw-back{position:fixed;inset:0;background:rgba(16,14,44,.5);z-index:50;display:flex;justify-content:flex-end;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.dw{width:min(560px,100%);min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;background:var(--bg);box-shadow:-20px 0 60px rgba(16,14,60,.3);animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(40px);opacity:.4}}
+.dw-h{position:sticky;top:0;z-index:2;background:linear-gradient(120deg,#5A46DE,#2F6BEA);color:#fff;padding:18px 20px}
+.dw-h .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;padding:0;font-size:20px}
+.dw-h .em{font:600 18px/1.3 Unbounded,"Golos Text",sans-serif;overflow-wrap:anywhere;padding-right:44px;min-width:0}
+@media(max-width:480px){.dw-h{padding:14px 14px}.dw-h .em{font-size:15px}}
+.dw-h .st{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dw-h .pill{background:rgba(255,255,255,.18);color:#fff}
+.dw-h .pill.bad{background:#E5484D;color:#fff}
+.dw-b{padding:14px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.dw-b>*,.dw-b .sec>*{min-width:0;max-width:100%}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;min-width:0}
+.sec h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.sec h3 .ico{width:28px;height:28px;border-radius:9px;background:var(--acl);color:var(--ac);display:grid;place-items:center;font-size:14px}
+.sec.danger h3 .ico{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.kv{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:4px 14px;font-size:14px}
+.kv span{color:var(--mut);min-width:0}.kv b{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){.kv{grid-template-columns:minmax(0,1fr);gap:0}.kv b{margin-bottom:6px}.kv span{font-size:12.5px}}
+.f{display:grid;gap:8px}
+.f textarea{min-height:64px;resize:vertical}
+.f select,.f textarea,.f input{width:100%}
+.f .dchips input{width:74px}
+.chk{margin:4px 0 0}
+.blk-box{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad);font-size:14px}
+.blk-box b{display:block;margin-bottom:2px}
+.ips{display:grid;gap:6px}
+.ip{display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:var(--bg);font-size:13px;min-width:0}
+.ip>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.ip code{font-size:14px;font-weight:700;word-break:break-all}
+.ip .o{color:var(--bad);font-weight:600}
+.ip .sp{margin-left:auto}
+.hist{display:grid;gap:4px;font-size:13px}
+.hist div{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.hist div:last-child{border:0}
+.hist div>span{min-width:0;flex:1 1 0;overflow-wrap:anywhere}
+.hist time{color:var(--mut);flex:none;min-width:86px}
+.note-i{display:flex;gap:12px;padding:12px 14px;border-radius:16px;background:var(--acl);font-size:14px;margin:12px 0}
+.note-i svg{flex:none;color:var(--ac);margin-top:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.two>*{min-width:0}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B1840;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:100;box-shadow:0 14px 40px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+.toast.bad{background:var(--bad)}
+.dlg-back{position:fixed;inset:0;z-index:80;background:rgba(16,14,44,.55);display:grid;place-items:center;padding:16px}
+.dlg{background:var(--card);border-radius:22px;padding:22px;width:min(440px,100%);max-height:100%;overflow:auto;overflow-wrap:anywhere;box-shadow:0 30px 80px rgba(10,8,40,.45)}
+.dlg h3{margin:0 0 6px;font:600 18px/1.3 Unbounded,"Golos Text",sans-serif}
+.dlg p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.dlg textarea,.dlg input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);font:inherit;font-size:15px;background:var(--bg);color:inherit}
+.lg-a{font-weight:600}
+
+.pill.st{background:color-mix(in srgb,#22A6D8 16%,transparent);color:#1B86B3}.pill.tu{background:var(--acl);color:var(--ac)}
+/* ---- аналитика ---- */
+:root{--cs:#1E9BD0;--ct:#5A46DE}
+.an-g{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:14px}
+.an-c{grid-column:span 12;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;min-width:0}
+.an-c h3{margin:0 0 2px;font-size:16px}.an-c .mut{font-size:13px}
+@media(min-width:900px){.an-c.s5{grid-column:span 5}.an-c.s7{grid-column:span 7}.an-c.s6{grid-column:span 6}}
+.split{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.donut{flex:none}
+.donut circle{fill:none;stroke-width:16}
+.lg{display:grid;gap:10px;flex:1;min-width:200px}
+.lg div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:baseline}
+.lg i{width:12px;height:12px;border-radius:4px;display:inline-block;transform:translateY(1px)}
+.lg b{font:600 22px/1 Unbounded,system-ui;font-variant-numeric:tabular-nums}
+.lg small{grid-column:2/4;color:var(--mut);font-size:12.5px;margin-top:-6px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0 2px}
+.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chart{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
+.chart text{fill:var(--mut);font:11px "Golos Text",system-ui}
+.chart .gl{stroke:var(--bd);stroke-width:1}
+.chart rect.s{fill:var(--cs)}.chart rect.t{fill:var(--ct)}
+.chart rect:hover{opacity:.8}
+.uses{display:grid;gap:12px;margin-top:10px}
+.use{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center}
+.use>*{min-width:0}
+.use .nm{font-weight:600;font-size:14px;grid-row:span 2}
+.use .nm small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.bar2{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.bar2{white-space:nowrap;min-width:0;overflow:hidden}.bar2 i{flex:0 1 auto;height:9px;border-radius:5px;min-width:2px;display:block;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar2.s i{background:var(--cs)}.bar2.t i{background:var(--ct)}
+@media(max-width:560px){.use{grid-template-columns:minmax(0,1fr)}.use .nm{grid-row:auto}}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips span{font-size:12px;padding:2px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--bd);white-space:nowrap;max-width:100%}
+.dw .chips span{white-space:normal;overflow-wrap:anywhere}
+.gtab td,.gtab th{white-space:nowrap}
+
+#view>.row,#view .card .row,#view .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tbl{border-collapse:collapse;font-size:14px;display:block;max-width:100%;overflow-x:auto}.tbl td{overflow-wrap:anywhere}.tbl td:last-child{white-space:nowrap}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--bd)}#view code{font-size:13px;background:var(--bg);padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="top"><div class="in"><a class="logo" href="/"><img src="/icons/icon.svg" alt="">Scorly</a><a class="back" href="/">← К журналу</a></div>
+  <h1>Управление сервисом</h1><p class="hs">Заявки на тарифы, пользователи, блокировки и статистика — всё здесь, без консоли.</p></div></header>
+<main class="wrap">
+  <div class="kp" id="kp"></div>
+  <nav class="tb" id="tb" aria-label="Разделы управления">
+    <a href="#requests" data-t="requests">Заявки <span class="cnt" id="cReq" hidden></span></a>
+    <a href="#feedback" data-t="feedback">Обратная связь <span class="cnt" id="cFb" hidden></span></a>
+    <a href="#analytics" data-t="analytics">Аналитика</a>
+    <a href="#users" data-t="users">Пользователи</a>
+    <a href="#blocks" data-t="blocks">Блокировки <span class="cnt gr" id="cBlk" hidden></span></a>
+    <a href="#stats" data-t="stats">Генерации</a>
+    <a href="#promos" data-t="promos">Промокоды</a>
+    <a href="#surveys" data-t="surveys">Опросы <span class="cnt" id="cSv" hidden>!</span></a>
+    <a href="#log" data-t="log">Журнал действий</a>
+    <a href="#security" data-t="security">Защита и копии <span class="cnt" id="cSec" hidden>!</span></a>
+  </nav>
+  <section class="card" id="view"><p class="mut">Загружаю…</p></section>
+</main>
+<script src="/js/admin-surveys.js"></script>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=(s)=>String(s??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TIER={free:"Старт",pro:"Pro",ultima:"Ultima",max:"Максимум"};
+const d=(t)=>t?new Date(t).toLocaleDateString("ru-RU"):"—";
+const dt=(t)=>{if(!t)return"—";const x=new Date(t),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);const hm=x.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  if(x.toDateString()===n.toDateString())return"сегодня, "+hm;if(x.toDateString()===y.toDateString())return"вчера, "+hm;return x.toLocaleDateString("ru-RU",{day:"numeric",month:"short",year:x.getFullYear()===n.getFullYear()?undefined:"numeric"})+", "+hm};
+const ago=(t)=>{if(!t)return"нет данных";const m=(Date.now()-t)/6e4;if(m<15)return"сейчас на сайте";if(m<60)return Math.round(m)+" мин назад";if(m<1440)return Math.round(m/60)+" ч назад";const k=Math.round(m/1440);return k+" дн назад"};
+const REASONS=["Нарушение пользовательского соглашения","Грубость или оскорбления","Неоплата","Спам или злоупотребление генерациями","Несколько аккаунтов для обхода лимитов","Мошенничество или подозрительная активность"];
+let S={}, TAB="", reqAll=false, uF="all", uQ="";
+
+async function api(url,body){
+  const r=await fetch(url,body?{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json","x-requested-with":"tutor"},body:JSON.stringify(body)}:{credentials:"same-origin"});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){location.href="/login.html?next=/admin.html";throw new Error("Войдите")}
+  if(!r.ok)throw new Error(j.message||("Ошибка "+r.status));return j}
+function toast(t,bad){const x=document.createElement("div");x.className="toast"+(bad?" bad":"");x.setAttribute("role","status");x.textContent=t;document.body.appendChild(x);setTimeout(()=>x.remove(),3400)}
+function ask({title,text="",input=null,value="",ok="Готово",danger=false,area=false,type="text"}){return new Promise((res)=>{
+  const b=document.createElement("div");b.className="dlg-back";
+  b.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="${E(title)}"><h3>${E(title)}</h3>${text?`<p>${text}</p>`:""}${input!==null?(area?`<textarea placeholder="${E(input)}">${E(value)}</textarea>`:`<input type="${type}" placeholder="${E(input)}" value="${E(value)}" autocomplete="${type==="password"?"current-password":"off"}">`):""}<div class="acts"><button class="b gh" data-x>Отмена</button><button class="b ${danger?"dnf":"pr"}" data-ok>${E(ok)}</button></div></div>`;
+  document.body.appendChild(b);const f=$("input,textarea",b);(f||$("[data-ok]",b)).focus();
+  const done=(v)=>{b.remove();document.removeEventListener("keydown",k);res(v)};const k=(e)=>{if(e.key==="Escape")done(null)};document.addEventListener("keydown",k);
+  b.onclick=(e)=>{if(e.target===b||e.target.closest("[data-x]"))done(null);else if(e.target.closest("[data-ok]"))done(f?f.value.trim():true)};
+  if(f&&!area)f.onkeydown=(e)=>{if(e.key==="Enter")done(f.value.trim())}})}
+function err(e){$("#view").innerHTML=`<div class="err">${E(e.message)}${/администратор/.test(e.message)?"<br><br>Укажите свою почту в настройке <b>ADMIN_EMAIL</b> в файле server/.env на сервере и перезапустите сайт.":""}</div>`}
+function tierPill(u){return u.admin?'<span class="pill adm">Админ · безлимит</span>':`<span class="pill ${u.tier}">${TIER[u.tier]}</span>${u.until?` <small class="mut">до ${d(u.until)}</small>`:""}`}
+function daysChips(def=30){return `<span class="dchips" data-days="${def}">${[7,30,90,180,365].map((n)=>`<button type="button" data-d="${n}" class="${n===def?"on":""}">${n===365?"год":n+" дн"}</button>`).join("")}<input type="number" min="1" max="3660" placeholder="свой" aria-label="Свой срок в днях"></span>`}
+function chipsVal(el){const i=$("input",el);return Number(i.value)||Number(el.dataset.days)}
+document.addEventListener("click",(e)=>{const c=e.target.closest(".dchips button");if(!c)return;const w=c.parentNode;$$("button",w).forEach((x)=>x.classList.toggle("on",x===c));w.dataset.days=c.dataset.d;$("input",w).value=""});
+
+function kpis(){const s=S;$("#kp").innerHTML=`
+  <div class="${s.requests?"hot":""}"><span>Новые заявки</span><b>${s.requests||0}</b></div>
+  <div><span>Пользователей</span><b>${s.users||0}</b></div>
+  <div><span>Ученики / репетиторы</span><b><i style="font-style:normal;color:var(--cs)">${s.students||0}</i> / <i style="font-style:normal;color:var(--ct)">${s.tutors!=null?s.tutors:(s.users||0)-(s.students||0)}</i></b></div>
+  <div><span>Pro / Ultima / Максимум</span><b>${s.pro||0} / ${s.ultima||0} / ${s.max||0}</b></div>
+  <div><span>Активны за 7 дней</span><b>${s.active7||0}</b></div>
+  <div><span>Новых за 7 дней</span><b>${s.new7||0}</b></div>
+  <div><span>Заблокировано</span><b>${s.blocked||0}${s.ipBlocks?` <small style="font-size:13px;color:var(--mut)">+${s.ipBlocks} IP</small>`:""}</b></div>`;
+  const c=$("#cReq");c.hidden=!s.requests;c.textContent=s.requests||"";const fb=$("#cFb");fb.hidden=!s.feedback;fb.textContent=s.feedback||"";const k=$("#cBlk"),nb=(s.blocked||0)+(s.ipBlocks||0);k.hidden=!nb;k.textContent=nb;const sv=$("#cSv");if(sv){sv.hidden=!s.surveyAlerts;sv.textContent=s.surveyAlerts||"!"}}
+async function refreshSummary(){try{S=await api("/api/admin/summary");kpis()}catch(e){}}
+
+/* ---------- заявки ---------- */
+async function vRequests(){
+  const j=await api("/api/admin/requests"+(reqAll?"?all=1":""));S=j.summary;kpis();
+  const L=j.requests;
+  $("#view").innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h2>Заявки на тарифы</h2><p class="mut" style="margin:0">Пользователь нажал «Оставить заявку» в окне тарифа. Выберите срок и одобрите — тариф включится сразу, а человеку уйдёт письмо.</p></div>
+    <div class="seg"><button data-a="0" class="${reqAll?"":"on"}">Новые</button><button data-a="1" class="${reqAll?"on":""}">Все</button></div></div>
+    <div class="rq" style="margin-top:14px">${L.length?L.map(rqCard).join(""):`<div class="empty"><b>${reqAll?"Заявок пока не было":"Новых заявок нет"}</b>Когда кто-то попросит Pro или Ultima, заявка появится здесь, а вам придёт письмо.</div>`}</div>`;
+  $$(".seg button",$("#view")).forEach((b)=>b.onclick=()=>{reqAll=b.dataset.a==="1";vRequests().catch(err)});
+  $$(".rc",$("#view")).forEach((c)=>{const id=c.dataset.id,uid=c.dataset.uid;
+    $("[data-ok]",c)?.addEventListener("click",async()=>{const days=chipsVal($(".dchips",c)),tier=$("select",c).value;
+      try{const r=await api("/api/admin/request",{id,action:"approve",days,tier,notify:$("[data-n]",c).checked});toast(`${TIER[tier]} включён до ${d(r.until)}`);vRequests().catch(err)}catch(e){toast(e.message,1)}});
+    $("[data-no]",c)?.addEventListener("click",async()=>{const a=await ask({title:"Отклонить заявку?",text:"Можно написать причину — она придёт пользователю в письме.",input:"Например: оплата не поступила",area:true,ok:"Отклонить",danger:true});if(a===null)return;
+      try{await api("/api/admin/request",{id,action:"decline",answer:a,notify:$("[data-n]",c).checked});toast("Заявка отклонена");vRequests().catch(err)}catch(e){toast(e.message,1)}});
+    $("[data-u]",c).onclick=()=>openUser(uid)})}
+function rqCard(r){const u=r.user,isNew=r.status==="new";
+  const st={new:'<span class="pill">новая</span>',done:'<span class="pill ok">выдано</span>',declined:'<span class="pill bad">отклонена</span>'}[r.status]||"";
+  return `<div class="rc ${isNew?"new":""}" data-id="${r.id}" data-uid="${u.id}"><div>
+    <div class="who">${u.name?`${E(u.name)} <small class="mut">${E(u.email)}</small>`:E(u.email)}</div>
+    <div class="meta">просит <span class="pill ${r.tier}">${TIER[r.tier]}</span> · ${dt(r.at)} · сейчас: ${tierPill(u)} ${u.blocked?'<span class="pill bad">заблокирован</span>':""} ${st}</div>
+    ${r.note?`<div class="note">${E(r.note)}</div>`:""}${!isNew&&r.answer?`<div class="meta" style="margin-top:6px">Ответ: ${E(r.answer)}</div>`:""}${!isNew&&r.decidedAt?`<div class="meta">Решение: ${dt(r.decidedAt)}</div>`:""}
+    <div style="margin-top:8px"><button class="b gh sm" data-u>Карточка пользователя</button></div></div>
+    ${isNew?`<div class="act"><div class="row"><select aria-label="Тариф" style="padding:7px 10px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:inherit;font:inherit;font-size:13px"><option value="pro" ${r.tier==="pro"?"selected":""}>Pro</option><option value="ultima" ${r.tier==="ultima"?"selected":""}>Ultima</option><option value="max" ${r.tier==="max"?"selected":""}>Максимум</option></select>${daysChips(30)}</div>
+      <div class="row"><label class="chk" style="margin:0;font-size:13px"><input type="checkbox" data-n checked>письмо пользователю</label><button class="b dn" data-no>Отклонить</button><button class="b pr" data-ok>Одобрить</button></div></div>`:""}</div>`}
+
+/* ---------- пользователи ---------- */
+async function vUsers(){
+  if(!$("#uq")){$("#view").innerHTML=`<h2>Пользователи</h2><p class="mut" style="margin:0">Нажмите на строку — откроется карточка: тариф, блокировка, IP-адреса, история.</p>
+    <div class="bar"><input id="uq" type="search" placeholder="Поиск по почте или IP-адресу" value="${E(uQ)}"><div class="seg" id="uf">${[["all","Все"],["student","Ученики"],["tutor","Репетиторы"],["paid","Платные"],["free","Старт"],["blocked","Заблокированные"]].map(([k,n])=>`<button data-f="${k}" class="${uF===k?"on":""}">${n}</button>`).join("")}</div></div><div id="ul"><p class="mut">Загружаю…</p></div>`;
+    let tm;$("#uq").oninput=(e)=>{clearTimeout(tm);tm=setTimeout(()=>{uQ=e.target.value;vUsers().catch(err)},250)};
+    $$("#uf button").forEach((b)=>b.onclick=()=>{uF=b.dataset.f;$$("#uf button").forEach((x)=>x.classList.toggle("on",x===b));vUsers().catch(err)})}
+  const j=await api(`/api/admin/users?q=${encodeURIComponent(uQ)}&f=${uF}`);
+  $("#ul").innerHTML=j.users.length?`<div class="tw"><table><thead><tr><th>Имя и почта</th><th>Кто</th><th>Тариф</th><th>Чем пользуется (30 дн)</th><th>Статус</th><th>Был на сайте</th><th>Последний IP</th><th>С нами с</th></tr></thead><tbody>${j.users.map((u)=>`<tr class="cl" data-id="${u.id}" tabindex="0"><td><b>${E(u.email)}</b></td><td>${ROLE[u.role]||""}</td><td>${tierPill(u)}</td><td>${usesChips(u.uses)}</td><td>${u.blocked?`<span class="pill bad" title="${E(u.blocked.reason)}">заблокирован</span>`:'<span class="pill ok">активен</span>'}</td><td>${ago(u.lastSeen)}</td><td><code>${E(u.lastIp||"—")}</code></td><td>${d(u.created)}</td></tr>`).join("")}</tbody></table></div>${j.total>j.users.length?`<p class="mut">Показаны первые ${j.users.length} из ${j.total} — уточните поиск.</p>`:`<p class="mut" style="font-size:13px;margin:8px 0 0">Найдено: ${j.total}</p>`}`:'<div class="empty"><b>Никого не нашлось</b>Попробуйте другой запрос или фильтр.</div>';
+  $$("#ul tr.cl").forEach((r)=>{r.onclick=()=>openUser(r.dataset.id);r.onkeydown=(e)=>{if(e.key==="Enter")openUser(r.dataset.id)}})}
+
+/* ---------- карточка пользователя ---------- */
+const ROLE={student:'<span class="pill st">ученик</span>',tutor:'<span class="pill tu">репетитор</span>'};
+const ACT={feedback:"Обратная связь",role:"Изменена роль",grant:"Выдан тариф",request_approve:"Заявка одобрена",request_decline:"Заявка отклонена",revoke:"Тариф отключён",block:"Аккаунт заблокирован",unblock:"Блокировка снята",ip_block:"Заблокирован IP",ip_unblock:"IP разблокирован",logout_all:"Завершены все сеансы",delete:"Аккаунт удалён"};
+function det(a,x){try{x=x?JSON.parse(x):{}}catch(e){x={}}const p=[];if(x.role)p.push(x.role==="student"?"ученик":"репетитор");if(x.tier)p.push(TIER[x.tier]);if(x.was)p.push("был "+TIER[x.was]);if(x.days)p.push(x.days+" дн");if(x.until)p.push("до "+d(x.until));if(x.reason)p.push("«"+x.reason+"»");if(x.answer)p.push("«"+x.answer+"»");if(Array.isArray(x.ips)&&x.ips.length)p.push("IP: "+x.ips.join(", "));else if(typeof x.ips==="number"&&x.ips)p.push("снято IP: "+x.ips);if(x.sessions!=null)p.push("сеансов: "+x.sessions);return p.join(" · ")}
+async function openUser(id){
+  let b=$(".dw-back");if(!b){b=document.createElement("div");b.className="dw-back";document.body.appendChild(b);b.onclick=(e)=>{if(e.target===b)closeUser()};document.addEventListener("keydown",escU)}
+  if(!$(".dw",b))b.innerHTML=`<aside class="dw" role="dialog" aria-modal="true" aria-label="Карточка пользователя"><div class="dw-h"><div class="em">Загружаю…</div></div></aside>`;
+  let j;try{j=await api("/api/admin/user?id="+encodeURIComponent(id))}catch(e){toast(e.message,1);closeUser();return}
+  const u=j.user,U=j.usage||{},D=$(".dw",b),sc=D.scrollTop;
+  D.innerHTML=`<div class="dw-h"><button class="x" aria-label="Закрыть" data-close>×</button><div class="em">${u.name?`<b>${E(u.name)}</b><br>`:""}${E(u.email)}</div>
+    <div class="st">${u.admin?'<span class="pill">администратор</span>':`<span class="pill">${TIER[u.tier]}${u.until?" до "+d(u.until):""}</span>`}${u.blocked?'<span class="pill bad">заблокирован</span>':'<span class="pill">активен</span>'}<span class="pill">${ago(u.lastSeen)}</span>${ROLE[u.role]||""}</div></div>
+  <div class="dw-b">
+    ${u.blocked?`<div class="blk-box"><b>Заблокирован ${dt(u.blocked.at)}</b>Причина: ${E(u.blocked.reason)}</div>`:""}
+    <div class="sec"><h3><span class="ico">i</span>Сведения</h3><div class="kv">
+      <span>Регистрация</span><b>${dt(u.created)}</b><span>Последний визит</span><b>${dt(u.lastSeen)}</b>
+      <span>Активных сеансов</span><b>${j.sessions}</b><span>Генераций всего</span><b>${j.gens.req} запросов · ${j.gens.n} заданий</b>
+      <span>В этом месяце</span><b>${U.tasks||0} заданий · ${U.lessons||0} уроков ИИ · ${U.photos||0} фото</b>
+      <span>Кто</span><b>${u.role==="student"?"ученик":"репетитор"}${u.admin?"":` <button class="b gh sm" id="rSw" style="margin-left:6px">Сделать ${u.role==="student"?"репетитором":"учеником"}</button>`}</b><span>Файлы</span><b>${j.files.count} шт. · ${j.files.mb} МБ</b><span>Пробный период</span><b>${u.trialUsed?"использован":"не использован"}</b></div></div>
+    ${u.admin?"":`
+    <div class="sec"><h3><span class="ico">★</span>Тариф</h3><div class="f">
+      <div class="seg" id="gt"><button data-t="pro" class="${u.tier==="ultima"||u.tier==="max"?"":"on"}">Pro</button><button data-t="ultima" class="${u.tier==="ultima"?"on":""}">Ultima</button><button data-t="max" class="${u.tier==="max"?"on":""}">Максимум</button></div>
+      <div>${daysChips(30)}</div>
+      <p class="mut" style="margin:0;font-size:13px">${u.until?`Дни добавятся к текущему сроку (до ${d(u.until)}). При смене тарифа остаток пересчитается по цене.`:"Тариф включится сразу на выбранный срок."}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b pr" id="gGo">Выдать тариф</button>${u.tier!=="free"?'<button class="b dn" id="gRv">Отключить тариф</button>':""}</div></div></div>
+    <div class="sec danger"><h3><span class="ico">⛔</span>Блокировка</h3>${u.blocked?`<p class="mut" style="margin:0 0 10px;font-size:14px">Пользователь видит плашку «Аккаунт заблокирован» с причиной. Данные не удалены.</p><button class="b ok" id="bUn">Разблокировать${j.ips.some((x)=>x.blocked)?" (и его IP)":""}</button>`:`<div class="f">
+      <select id="bR" aria-label="Причина">${REASONS.map((r)=>`<option>${r}</option>`).join("")}<option value="">Другая причина…</option></select>
+      <textarea id="bT" placeholder="Подробности для пользователя (необязательно) — он увидит это на плашке и в письме"></textarea>
+      <label class="chk"><input type="checkbox" id="bIp" ${j.ips.length?"":"disabled"}>Также заблокировать IP-адреса пользователя (${j.ips.length}) — с них не получится зарегистрировать новый аккаунт</label>
+      <div><button class="b dnf" id="bGo">Заблокировать аккаунт</button></div></div>`}</div>`}
+    <div class="sec"><h3><span class="ico">◔</span>Чем пользуется</h3>${j.activity&&j.activity.length?`<p class="mut" style="margin:0 0 10px;font-size:13px">Заходил в разделы ${j.days30} ${plural(j.days30,"день","дня","дней")} из последних 30.</p><div class="uses">${(()=>{const mx=Math.max(...j.activity.map((a)=>a.n));return j.activity.map((a)=>`<div class="use"><div class="nm">${E(SECN[a.sec]||a.sec)}<small>${dt(a.last)}</small></div><div class="bar2 ${u.role==="student"?"s":"t"}"><i style="width:${Math.max(1,Math.round(a.n/mx*60))}%"></i>${a.n} ${plural(a.n,"раз","раза","раз")} · ${a.days} ${plural(a.days,"день","дня","дней")}</div></div>`).join("")})()}</div>`:'<p class="mut" style="margin:0;font-size:14px">Пока нет данных — разделы записываются с версии 29, при следующих заходах пользователя.</p>'}
+      ${j.gensBy&&j.gensBy.length?`<div class="chips" style="margin-top:12px">${j.gensBy.map((g)=>`<span>${g.exam==="oge"?"ОГЭ":"ЕГЭ"} · ${MODE[g.mode]||E(g.mode)}: ${g.req} запр. / ${g.n} зад.</span>`).join("")}</div>`:""}</div>
+    <div class="sec"><h3><span class="ico">⌁</span>IP-адреса входа</h3>${j.ips.length?`<div class="ips">${j.ips.map((x)=>`<div class="ip"><code>${E(x.ip)}</code><span class="mut">${dt(x.last)} · ${x.hits} раз</span>${x.others.length?`<span class="o" title="${E(x.others.join(", "))}">ещё ${x.others.length} акк.: ${E(x.others.slice(0,2).join(", "))}${x.others.length>2?"…":""}</span>`:""}${u.admin?"":`<span class="sp">${x.blocked?`<button class="b sc sm" data-ipu="${E(x.ip)}">Разблокировать</button>`:`<button class="b dn sm" data-ipb="${E(x.ip)}">Блок IP</button>`}</span>`}</div>`).join("")}</div>`:'<p class="mut" style="margin:0;font-size:14px">Адреса записываются с этого обновления — появятся при следующем заходе пользователя.</p>'}</div>
+    ${j.requests.length||j.payments.length?`<div class="sec"><h3><span class="ico">₽</span>Заявки и оплаты</h3><div class="hist">${j.requests.map((r)=>`<div><time>${d(r.at)}</time><span>Заявка на ${TIER[r.tier]||"Pro"} — ${{new:"новая",done:"выдано",declined:"отклонена",replaced:"заменена"}[r.status]||E(r.status)}${r.note?" · «"+E(r.note)+"»":""}</span></div>`).join("")}${j.payments.map((p)=>`<div><time>${d(p.at)}</time><span>Оплата ${E(p.plan)} — ${p.amount} ₽ (${E(p.status)})</span></div>`).join("")}</div></div>`:""}
+    ${j.log.length?`<div class="sec"><h3><span class="ico">✎</span>Действия администратора</h3><div class="hist">${j.log.map((l)=>`<div><time>${d(l.ts)}</time><span><span class="lg-a">${ACT[l.action]||E(l.action)}</span> ${E(det(l.action,l.details))}</span></div>`).join("")}</div></div>`:""}
+    ${u.admin?"":`<div class="sec"><h3><span class="ico">⚙</span>Ещё</h3><label class="chk" style="margin:0 0 10px"><input type="checkbox" id="nMail" checked>Сообщать пользователю на почту о тарифе и блокировке</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b gh" id="sDrop">Завершить все сеансы</button><button class="b dn" id="uDel">Удалить аккаунт</button></div></div>`}
+  </div>`;
+  D.scrollTop=sc;
+  const nm=()=>!$("#nMail",D)||$("#nMail",D).checked,re=async(msg)=>{toast(msg);await openUser(id);refreshSummary();if(TAB!=="stats")render(true)};
+  $("[data-close]",D).onclick=closeUser;
+  $$("#gt button",D).forEach((x)=>x.onclick=()=>$$("#gt button",D).forEach((y)=>y.classList.toggle("on",y===x)));
+  $("#gGo",D)?.addEventListener("click",async()=>{const tier=$("#gt .on",D).dataset.t,days=chipsVal($(".dchips",D));try{const r=await api("/api/admin/grant",{id,tier,days,notify:nm()});re(`${TIER[tier]} выдан до ${d(r.until)}`)}catch(e){toast(e.message,1)}});
+  $("#gRv",D)?.addEventListener("click",async()=>{if(!await ask({title:"Отключить платный тариф?",text:"Аккаунт перейдёт на «Старт». Данные сохранятся.",ok:"Отключить",danger:true}))return;try{await api("/api/admin/revoke",{id,notify:nm()});re("Тариф отключён")}catch(e){toast(e.message,1)}});
+  $("#bR",D)?.addEventListener("change",(e)=>{if(!e.target.value)$("#bT",D).focus()});
+  $("#bGo",D)?.addEventListener("click",async()=>{const base=$("#bR",D).value,extra=$("#bT",D).value.trim(),reason=[base,extra].filter(Boolean).join(". ");if(!reason){toast("Укажите причину",1);$("#bT",D).focus();return}
+    if(!await ask({title:"Заблокировать аккаунт?",text:`<b>${E(u.email)}</b> сразу потеряет доступ и увидит плашку с причиной:<br>«${E(reason)}»`,ok:"Заблокировать",danger:true}))return;
+    try{const r=await api("/api/admin/block",{id,reason,ips:$("#bIp",D).checked,notify:nm()});re("Аккаунт заблокирован"+(r.ips.length?`, IP: ${r.ips.length}`:"")+(r.skipped.length?` (не заблокировано адресов: ${r.skipped.length} — с них заходил администратор)`:""))}catch(e){toast(e.message,1)}});
+  $("#bUn",D)?.addEventListener("click",async()=>{try{await api("/api/admin/unblock",{id,notify:nm()});re("Блокировка снята")}catch(e){toast(e.message,1)}});
+  $$("[data-ipb]",D).forEach((x)=>x.onclick=async()=>{const ip=x.dataset.ipb,o=j.ips.find((i)=>i.ip===ip).others;
+    const a=await ask({title:"Заблокировать IP "+ip+"?",text:`С этого адреса никто не сможет пользоваться сайтом.${o.length?` <b>Внимание:</b> с него же заходили ещё ${o.length} аккаунт(а) — они тоже потеряют доступ.`:""} Мобильный интернет и общий Wi-Fi часто дают один адрес многим людям.`,input:"Причина",value:"Нарушение правил сервиса",ok:"Заблокировать",danger:true});if(a===null)return;
+    try{await api("/api/admin/ip-block",{ip,reason:a});re("IP заблокирован")}catch(e){toast(e.message,1)}});
+  $$("[data-ipu]",D).forEach((x)=>x.onclick=async()=>{try{await api("/api/admin/ip-unblock",{ip:x.dataset.ipu});re("IP разблокирован")}catch(e){toast(e.message,1)}});
+  $("#rSw",D)?.addEventListener("click",async()=>{const to=u.role==="student"?"tutor":"student";if(!await ask({title:to==="student"?"Перевести в режим ученика?":"Перевести в режим репетитора?",text:to==="student"?"В кабинете останутся только разделы подготовки. Данные журнала не удаляются.":"Откроются вкладки журнала: ученики, расписание, оплаты.",ok:"Изменить"}))return;try{await api("/api/admin/role",{id,role:to});re(to==="student"?"Теперь это ученик":"Теперь это репетитор")}catch(e){toast(e.message,1)}});
+  $("#sDrop",D)?.addEventListener("click",async()=>{try{const r=await api("/api/admin/sessions-drop",{id});re(`Сеансов завершено: ${r.sessions}`)}catch(e){toast(e.message,1)}});
+  $("#uDel",D)?.addEventListener("click",async()=>{const a=await ask({title:"Удалить аккаунт навсегда?",text:`Удалятся все ученики, уроки, оплаты и файлы пользователя. Это нельзя отменить. Чтобы подтвердить, введите почту: <b>${E(u.email)}</b>`,input:u.email,ok:"Удалить навсегда",danger:true});if(a===null)return;
+    try{await api("/api/admin/delete",{id,confirm:a});toast("Аккаунт удалён");closeUser();refreshSummary();render(true)}catch(e){toast(e.message,1)}})}
+function closeUser(){$(".dw-back")?.remove();document.removeEventListener("keydown",escU)}
+function escU(e){if(e.key==="Escape"&&!$(".dlg-back"))closeUser()}
+
+/* ---------- блокировки ---------- */
+async function vBlocks(){
+  const [u,ip]=await Promise.all([api("/api/admin/users?f=blocked"),api("/api/admin/ips")]);
+  $("#view").innerHTML=`<h2>Блокировки</h2>
+  <div class="note-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div><b>Как работает блокировка.</b> Основная — <b>по аккаунту</b>: человек сразу теряет доступ (даже если сейчас на сайте), видит плашку с причиной, войти заново не может, данные сохраняются. <b>По IP-адресу</b> — дополнительная мера против новых аккаунтов: с адреса нельзя ни войти, ни зарегистрироваться. Но у мобильного интернета и общего Wi-Fi один адрес бывает у многих людей, а адрес можно сменить через VPN — поэтому IP блокируйте только при повторных нарушениях. Свой адрес и адреса администратора заблокировать нельзя.</div></div>
+  <div class="two">
+    <div><h3 style="margin:6px 0 10px;font-size:16px">Заблокированные аккаунты (${u.total})</h3>${u.users.length?`<div class="tw"><table><thead><tr><th>Почта</th><th>Причина</th><th>Когда</th><th></th></tr></thead><tbody>${u.users.map((x)=>`<tr><td><a href="#" data-o="${x.id}">${E(x.email)}</a></td><td style="white-space:normal;min-width:160px">${E(x.blocked.reason)}</td><td>${d(x.blocked.at)}</td><td><button class="b ok sm" data-un="${x.id}">Снять</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty"><b>Никто не заблокирован</b>Заблокировать можно из карточки пользователя.</div>'}</div>
+    <div><h3 style="margin:6px 0 10px;font-size:16px">Заблокированные IP-адреса (${ip.ips.length})</h3>
+      <div class="bar" style="margin-top:0"><input id="nIp" placeholder="IP-адрес, например 203.0.113.7" style="min-width:160px"><input id="nIpR" placeholder="Причина" style="min-width:120px"><button class="b dnf" id="nIpGo">Заблокировать</button></div>
+      ${ip.ips.length?`<div class="tw"><table><thead><tr><th>IP</th><th>Причина</th><th>Аккаунты</th><th></th></tr></thead><tbody>${ip.ips.map((x)=>`<tr><td><code>${E(x.ip)}</code><br><small class="mut">${d(x.created_at)}</small></td><td style="white-space:normal;min-width:140px">${E(x.reason)}</td><td style="white-space:normal">${x.accounts.length?E(x.accounts.join(", ")):'<span class="zero">—</span>'}</td><td><button class="b sc sm" data-ipu="${E(x.ip)}">Снять</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty"><b>Нет заблокированных адресов</b></div>'}</div></div>`;
+  const V=$("#view");
+  $$("[data-o]",V).forEach((a)=>a.onclick=(e)=>{e.preventDefault();openUser(a.dataset.o)});
+  $$("[data-un]",V).forEach((b)=>b.onclick=async()=>{try{await api("/api/admin/unblock",{id:b.dataset.un});toast("Блокировка снята");refreshSummary();vBlocks().catch(err)}catch(e){toast(e.message,1)}});
+  $$("[data-ipu]",V).forEach((b)=>b.onclick=async()=>{try{await api("/api/admin/ip-unblock",{ip:b.dataset.ipu});toast("IP разблокирован");refreshSummary();vBlocks().catch(err)}catch(e){toast(e.message,1)}});
+  $("#nIpGo").onclick=async()=>{const ipv=$("#nIp").value.trim();if(!ipv){$("#nIp").focus();return}try{await api("/api/admin/ip-block",{ip:ipv,reason:$("#nIpR").value.trim()});toast("IP заблокирован");refreshSummary();vBlocks().catch(err)}catch(e){toast(e.message,1)}}}
+
+/* ---------- журнал ---------- */
+async function vLog(){const j=await api("/api/admin/log");
+  $("#view").innerHTML=`<h2>Журнал действий</h2><p class="mut" style="margin:0 0 14px">Кто из администраторов, что и когда сделал — выдачи тарифов, блокировки, удаления.</p>${j.log.length?`<div class="tw"><table><thead><tr><th>Когда</th><th>Действие</th><th>Кому</th><th>Подробности</th><th>Администратор</th></tr></thead><tbody>${j.log.map((l)=>`<tr><td>${dt(l.ts)}</td><td class="lg-a">${ACT[l.action]||E(l.action)}</td><td>${E(l.target)}</td><td style="white-space:normal;min-width:180px">${E(det(l.action,l.details))}</td><td class="mut">${E(l.admin)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty"><b>Пока пусто</b>Здесь появятся ваши действия.</div>'}`}
+
+/* ---------- промокоды (v62) ---------- */
+const PLAN_RU={month:"Pro · месяц",year:"Pro · год",umonth:"Ultima · месяц",uyear:"Ultima · год",mmonth:"Максимум · месяц",myear:"Максимум · год"};
+let PF={kind:"days",tier:"pro",days:30,percent:20,plans:[],maxUses:1,untilDate:"",mode:"one",code:"",count:10,prefix:"",note:""}, PQ="", PMADE=null;
+const promoLink=(c)=>location.origin+"/billing.html?promo="+encodeURIComponent(c);
+const promoMsg=(c,text)=>`Промокод ${c} — ${text}. Активировать: ${promoLink(c)}`;
+async function vPromos(){
+  const j=await api("/api/admin/promos"), F=PF;
+  const chips=(vals,cur,key,suf)=>vals.map((v)=>`<button type="button" class="b sm ${+cur===v?"pr":"gh"}" data-ch="${key}" data-v="${v}">${v}${suf}</button>`).join("");
+  /* v153: группы (promos.batch + j.groups). Раскрытые группы: vPromos._o, переживают перерисовку и поиск. */
+  const PO=vPromos._o||(vPromos._o=new Set()), GR=Array.isArray(j.groups)?j.groups:[], gm=Object.fromEntries(GR.map((g)=>[g.id,g]));
+  const hit=(p)=>!PQ||(p.code+" "+p.note+" "+p.text).toLowerCase().includes(PQ);
+  const byG={};j.promos.forEach((p)=>{if(p.batch&&gm[p.batch])(byG[p.batch]=byG[p.batch]||[]).push(p)});
+  const L=j.promos.filter((p)=>!(p.batch&&gm[p.batch])&&hit(p));
+  const gName=(g)=>g.name||("Группа от "+d(g.createdAt));
+  const gNameHit=(g)=>!!PQ&&(gName(g)+" "+(g.text||"")+" "+(g.surveyTitle||"")).toLowerCase().includes(PQ);
+  const GL=GR.filter((g)=>!PQ||gNameHit(g)||(byG[g.id]||[]).some(hit));
+  if(vPromos._auto){vPromos._auto=false;if(PQ)GR.forEach((g)=>{if((byG[g.id]||[]).some(hit))PO.add(g.id)})}
+  let target=null;const hm=/^#promos:(.+)$/.exec(location.hash);
+  if(hm&&vPromos._hs!==location.hash){vPromos._hs=location.hash;try{target=decodeURIComponent(hm[1])}catch(x){target=hm[1]}if(gm[target])PO.add(target);else target=null}
+  const isFree=(p)=>!p.disabled&&!p.expired&&(!p.maxUses||p.used<p.maxUses);
+  const gSt=(g)=>{const n=+g.count||0,dis=+g.disabled||0;return n&&dis>=n?'<span class="pill bad">отключена</span>':dis?`<span class="pill bad">отключено кодов: ${dis}</span>`:n&&(+g.expired||0)>=n?'<span class="pill">истекла</span>':!(+g.free)?'<span class="pill">свободных нет</span>':'<span class="pill ok">действует</span>'};
+  const gHtml=(g)=>{const all=byG[g.id]||[],fc=all.filter(isFree),n=+g.count||0,a=+g.activated||0,dis=+g.disabled||0,open=PO.has(g.id),pct=n?Math.min(100,Math.round(a/n*100)):0,shown=!PQ||gNameHit(g)?all:all.filter(hit),id=E(g.id);
+    return `<div class="pg${open?" open":""}" data-g="${id}"><div class="pg-h">
+      <button type="button" class="pg-t" data-gt="${id}" aria-expanded="${open}" aria-controls="pgb-${id}"><span class="pg-chev" aria-hidden="true"></span><span class="pg-main"><span class="pg-name">${E(gName(g))}</span>
+        <span class="pg-meta">${gSt(g)}${g.surveyId?`<span class="pill">опрос: ${E(g.surveyTitle||"без названия")}</span>`:""}${g.text?`<span>${E(g.text)}</span>`:""}<span>создана ${d(g.createdAt)}</span></span>
+        <span class="pg-prog"><span class="pg-cnt"><b>активировано ${a}/${n}</b> <span>· свободно ${+g.free||0}</span></span><span class="pg-bar" aria-hidden="true"><i class="${a>=n&&n?"full":pct?"":"zero"}" style="width:${pct}%"></i></span></span></span></button>
+      <div class="pg-acts"><button type="button" class="b gh sm" data-ga="cpfree" data-gid="${id}" ${fc.length?"":"disabled"}>Скопировать свободные коды${fc.length?" ("+fc.length+")":""}</button><button type="button" class="b gh sm" data-ga="rename" data-gid="${id}">Переименовать</button>${dis<n?`<button type="button" class="b dn sm" data-ga="disable" data-gid="${id}">Отключить</button>`:""}${dis?`<button type="button" class="b pr sm" data-ga="enable" data-gid="${id}">Включить</button>`:""}<button type="button" class="b gh sm" data-ga="delete" data-gid="${id}">Удалить</button></div></div>
+      <div class="pg-b" id="pgb-${id}" role="region" aria-label="Коды группы ${E(gName(g))}" ${open?"":"hidden"}>${PQ&&shown.length<all.length?`<p class="pg-note">Найдено кодов: ${shown.length} из ${all.length}</p>`:""}${shown.length?`<ul class="pg-codes">${shown.slice(0,500).map((p)=>`<li class="pg-c"><code>${E(p.code)}</code>${st(p)}<span class="pg-u"><span>Активаций: ${p.used}${p.maxUses?" из "+p.maxUses:" (без лимита)"}</span>${p.until?`<span>до ${d(p.until)}</span>`:""}</span><span class="pg-ca"><button type="button" class="b gh sm" data-uses="${E(p.code)}">Кто активировал</button><button type="button" class="b gh sm" data-cpm="${E(p.code)}">Сообщение</button><button type="button" class="b gh sm" data-cp="${E(p.code)}">Скопировать</button><button type="button" class="b ${p.disabled?"pr":"dn"} sm" data-tog="${E(p.code)}" data-dis="${p.disabled?0:1}">${p.disabled?"Включить":"Отключить"}</button>${p.used?"":`<button type="button" class="b gh sm" data-del="${E(p.code)}">Удалить</button>`}</span></li>`).join("")}</ul>`:`<p class="pg-empty">${all.length?"Нет кодов по запросу.":"В группе пока нет кодов."}</p>`}</div></div>`};
+  const st=(p)=>p.disabled?'<span class="pill bad">отключён</span>':p.expired?'<span class="pill">истёк</span>':p.maxUses&&p.used>=p.maxUses?'<span class="pill">исчерпан</span>':'<span class="pill ok">действует</span>';
+  $("#view").innerHTML=`<h2>Промокоды</h2><p class="mut" style="margin:0 0 14px">Код на <b>подписку</b> включает Pro или Ultima на выбранное число дней сразу при активации. Код на <b>скидку</b> уменьшает цену при оплате (засчитывается, когда платёж прошёл). Каждый человек может активировать один код только один раз.</p>
+  <div class="sec"><h3><span class="ico">🎟</span>Создать</h3><form class="f" id="pf" autocomplete="off">
+    <div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="b ${F.kind==="days"?"pr":"gh"}" data-kind="days">Подписка на дни</button><button type="button" class="b ${F.kind==="discount"?"pr":"gh"}" data-kind="discount">Скидка на оплату</button></div>
+    ${F.kind==="days"?`<label>Тариф</label><select id="pTier"><option value="pro" ${F.tier==="pro"?"selected":""}>Pro</option><option value="ultima" ${F.tier==="ultima"?"selected":""}>Ultima</option><option value="max" ${F.tier==="max"?"selected":""}>Максимум</option></select>
+      <label>На сколько дней</label><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${chips([7,14,30,90,365],F.days,"days"," дн")}<input id="pDays" type="number" min="1" max="3660" value="${F.days}" style="width:110px"></div>`
+    :`<label>Скидка, %</label><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${chips([10,15,20,30,50],F.percent,"percent","%")}<input id="pPct" type="number" min="1" max="99" value="${F.percent}" style="width:110px"></div>
+      <label>На какие тарифы <span class="mut">(ничего не отмечено — на все)</span></label><div style="display:flex;gap:12px;flex-wrap:wrap">${Object.entries(PLAN_RU).map(([k,n])=>`<label class="chk" style="margin:0"><input type="checkbox" data-plan="${k}" ${F.plans.includes(k)?"checked":""}> ${n}</label>`).join("")}</div>`}
+    <label>Сколько раз можно активировать каждый код <span class="mut">(0 — без ограничения)</span></label><input id="pMax" type="number" min="0" value="${F.maxUses}">
+    <label>Действует до <span class="mut">(необязательно)</span></label><input id="pUntil" type="date" value="${F.untilDate}">
+    <label>Сколько кодов</label><div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="b sm ${F.mode==="one"?"pr":"gh"}" data-mode="one">Один код</button><button type="button" class="b sm ${F.mode==="many"?"pr":"gh"}" data-mode="many">Пачка случайных кодов</button></div>
+    ${F.mode==="one"?`<input id="pCode" maxlength="32" placeholder="Свой текст кода, например DRUG-2027 (пусто — придумаем сами)" value="${E(F.code)}" style="text-transform:uppercase">`
+      :`<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pCnt" type="number" min="1" max="200" value="${F.count}" style="width:110px" aria-label="Сколько кодов"><input id="pPre" maxlength="10" placeholder="Начало кода, например VK (необязательно)" value="${E(F.prefix)}" style="flex:1;min-width:160px;text-transform:uppercase"></div>
+      <label for="pGName">Название группы <span class="mut">(необязательно, видно только вам)</span></label><input id="pGName" maxlength="120" placeholder="Например: рассылка в ВК, ноябрь" value="${E(F.gname??"")}">`}
+    <label>Пометка <span class="mut">(для кого — видна только вам)</span></label><input id="pNote" maxlength="200" placeholder="Например: блогер Маша, рассылка в ВК" value="${E(F.note)}">
+    <div><button class="b pr" type="submit" id="pGo">Создать</button></div></form>
+    ${PMADE?`<div class="sec" style="margin-top:12px;background:var(--acl)"><b>Готово: ${PMADE.codes.length} ${((n)=>{const m=n%100,k=n%10;return m>10&&m<20?"кодов":k===1?"код":k>=2&&k<=4?"кода":"кодов"})(PMADE.codes.length)} — ${E(PMADE.text)}</b>
+      <div style="display:grid;gap:6px;margin-top:8px;max-height:280px;overflow:auto">${PMADE.codes.map((c)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code style="font-size:16px;font-weight:700">${E(c)}</code><button type="button" class="b gh sm" data-cp="${E(c)}">Скопировать код</button><button type="button" class="b gh sm" data-cpm="${E(c)}">Скопировать сообщение</button></div>`).join("")}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="b sm pr" id="pCpAll">Скопировать все коды</button><button type="button" class="b sm gh" id="pCpMsgs">Скопировать все сообщения</button></div>
+      <p class="mut" style="margin:8px 0 0;font-size:13px">«Сообщение» — готовый текст для личных сообщений: код, что он даёт, и ссылка, по которой код применится сам.</p></div>`:""}
+  </div>
+  <div class="sec"><h3><span class="ico">📋</span>Все коды (${j.promos.length})</h3>
+    <div class="bar"><input type="search" id="pQ" placeholder="Поиск по коду или пометке" value="${E(PQ)}" style="flex:1"></div>
+    ${GR.length?`<h3 class="pg-sub">Группы <small>${GL.length===GR.length?GR.length:GL.length+" из "+GR.length}</small></h3>${GL.length?`<div class="pg-list">${GL.map(gHtml).join("")}</div>`:'<p class="mut">Группы по запросу не найдены.</p>'}<h3 class="pg-sub">Одиночные коды <small>${L.length}</small></h3>`:""}
+    ${L.length?`<div class="tw"><table><thead><tr><th>Код</th><th>Что даёт</th><th>Активаций</th><th>До</th><th>Пометка</th><th>Статус</th><th></th></tr></thead><tbody>${L.slice(0,500).map((p)=>`<tr><td><code style="font-weight:700">${E(p.code)}</code></td><td>${E(p.text)}</td><td>${p.used}${p.maxUses?" из "+p.maxUses:" (без лимита)"}</td><td>${p.until?d(p.until):"—"}</td><td>${E(p.note)}</td><td>${st(p)}</td>
+      <td style="white-space:nowrap"><button class="b gh sm" data-uses="${E(p.code)}">Кто активировал</button> <button class="b gh sm" data-cpm="${E(p.code)}">Сообщение</button> <button class="b ${p.disabled?"pr":"dn"} sm" data-tog="${E(p.code)}" data-dis="${p.disabled?0:1}">${p.disabled?"Включить":"Отключить"}</button>${p.used?"":` <button class="b gh sm" data-del="${E(p.code)}">Удалить</button>`}</td></tr>`).join("")}</tbody></table></div>`:(j.promos.length?'<p class="mut">Ничего не найдено.</p>':'<p class="mut">Кодов пока нет.</p>')}
+  </div>`;
+  const v=$("#view"), keep=()=>{F.tier=$("#pTier",v)?.value||F.tier;F.days=+($("#pDays",v)?.value||F.days);F.percent=+($("#pPct",v)?.value||F.percent);F.plans=$$("[data-plan]",v).length?$$("[data-plan]",v).filter((x)=>x.checked).map((x)=>x.dataset.plan):F.plans;F.maxUses=+($("#pMax",v)?.value??F.maxUses);F.untilDate=$("#pUntil",v)?.value||"";F.code=$("#pCode",v)?.value??F.code;F.count=+($("#pCnt",v)?.value||F.count);F.prefix=$("#pPre",v)?.value??F.prefix;F.note=$("#pNote",v)?.value??F.note;F.gname=$("#pGName",v)?.value??F.gname};
+  $$("[data-kind]",v).forEach((b)=>b.onclick=()=>{keep();F.kind=b.dataset.kind;vPromos()});
+  $$("[data-mode]",v).forEach((b)=>b.onclick=()=>{keep();F.mode=b.dataset.mode;vPromos()});
+  $$("[data-ch]",v).forEach((b)=>b.onclick=()=>{keep();F[b.dataset.ch]=+b.dataset.v;vPromos()});
+  const copy=(t,ok)=>navigator.clipboard?.writeText(t).then(()=>toast(ok),()=>toast("Не удалось скопировать",1));
+  const textOf=(c)=>{const p=j.promos.find((x)=>x.code===c);return promoMsg(c,p?p.text:(PMADE?PMADE.text:""))};
+  $$("[data-cp]",v).forEach((b)=>b.onclick=()=>copy(b.dataset.cp,"Код скопирован"));
+  $$("[data-cpm]",v).forEach((b)=>b.onclick=()=>copy(textOf(b.dataset.cpm),"Сообщение скопировано — вставьте его в личку"));
+  $("#pCpAll",v)&&($("#pCpAll",v).onclick=()=>copy(PMADE.codes.join("\n"),"Коды скопированы"));
+  $("#pCpMsgs",v)&&($("#pCpMsgs",v).onclick=()=>copy(PMADE.codes.map((c)=>promoMsg(c,PMADE.text)).join("\n\n"),"Сообщения скопированы"));
+  $("#pQ",v).oninput=(e)=>{PQ=e.target.value.trim().toLowerCase();vPromos._auto=true;clearTimeout(vPromos._t);vPromos._t=setTimeout(async()=>{const pos=e.target.selectionStart;await vPromos();const q=$("#pQ");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},350)};
+  $("#pf",v).onsubmit=async(e)=>{e.preventDefault();keep();const b=$("#pGo",v);b.disabled=true;
+    try{PMADE=await api("/api/admin/promo-create",{kind:F.kind,tier:F.tier,days:F.days,percent:F.percent,plans:F.plans,maxUses:F.maxUses,untilDate:F.untilDate,note:F.note,...(F.mode==="one"?{code:F.code}:{count:F.count,prefix:F.prefix,name:(F.gname||"").trim()})});
+      F.code="";if(F.mode==="many")F.gname="";if(PMADE.batch)vPromos._o=(vPromos._o||new Set()).add(PMADE.batch);toast(PMADE.codes.length===1?"Код создан":"Создано кодов: "+PMADE.codes.length);vPromos()}catch(x){toast(x.message,1);b.disabled=false}};
+  $$("[data-tog]",v).forEach((b)=>b.onclick=async()=>{try{await api("/api/admin/promo-toggle",{code:b.dataset.tog,disabled:b.dataset.dis==="1"});toast(b.dataset.dis==="1"?"Код отключён":"Код снова действует");vPromos()}catch(x){toast(x.message,1)}});
+  $$("[data-del]",v).forEach((b)=>b.onclick=async()=>{if(!await ask({title:"Удалить код "+b.dataset.del+"?",text:"Его ещё никто не активировал. Удаление нельзя отменить.",ok:"Удалить",danger:true}))return;try{await api("/api/admin/promo-delete",{code:b.dataset.del});toast("Код удалён");vPromos()}catch(x){toast(x.message,1)}});
+  $$("[data-uses]",v).forEach((b)=>b.onclick=async()=>{try{const u=await api("/api/admin/promo-uses?code="+encodeURIComponent(b.dataset.uses));
+    await ask({title:"Активации кода "+b.dataset.uses,text:u.uses.length?u.uses.map((x)=>`${dt(x.at)} — ${E(x.email||"(аккаунт удалён)")}${x.paymentId?" · оплата со скидкой":""}`).join("<br>"):"Код ещё никто не активировал.",ok:"Закрыть",cancel:false})}catch(x){toast(x.message,1)}});
+  $$("[data-gt]",v).forEach((b)=>b.onclick=()=>{const box=b.closest(".pg"),o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));box.classList.toggle("open",o);$(".pg-b",box).hidden=!o;o?PO.add(b.dataset.gt):PO.delete(b.dataset.gt)});
+  $$("[data-ga]",v).forEach((b)=>b.onclick=async()=>{const id=b.dataset.gid,g=gm[id],a=b.dataset.ga,all=byG[id]||[],nm=gName(g);if(!g)return;
+    const run=async(body,ok)=>{try{await api("/api/admin/promo-group",{id,...body});toast(ok);vPromos()}catch(x){toast(x.message,1)}};
+    if(a==="cpfree"){const fc=all.filter(isFree).map((p)=>p.code);return fc.length?copy(fc.join("\n"),"Скопировано свободных кодов: "+fc.length):toast("Свободных кодов нет",1)}
+    if(a==="rename"){const n=await ask({title:"Переименовать группу",input:"Название группы",value:g.name||"",ok:"Сохранить"});if(!n||n===g.name)return;return run({action:"rename",name:n},"Группа переименована")}
+    if(a==="disable"){if(!await ask({title:"Отключить группу «"+nm+"»?",text:"Все коды группы перестанут активироваться. Уже выданные тарифы не изменятся. Потом можно включить обратно.",ok:"Отключить",danger:true}))return;return run({action:"disable"},"Группа отключена")}
+    if(a==="enable"){if(!await ask({title:"Включить группу «"+nm+"»?",text:"Все коды группы снова можно будет активировать.",ok:"Включить"}))return;return run({action:"enable"},"Группа включена")}
+    if(a==="delete"){if(g.surveyId){await ask({title:"Нельзя удалить группу «"+nm+"»",text:"Она привязана к опросу"+(g.surveyTitle?" «"+E(g.surveyTitle)+"»":"")+". Сначала отвяжите её от опроса.",ok:"Понятно",cancel:false});return}
+      const free=all.filter((p)=>!p.used).length;
+      if(!await ask({title:"Удалить группу «"+nm+"»?",text:"Будут удалены только неиспользованные коды"+(all.length?" ("+free+" из "+all.length+")":"")+". Активированные коды останутся. Удаление нельзя отменить.",ok:"Удалить",danger:true}))return;PO.delete(id);return run({action:"delete"},"Группа удалена")}});
+  if(target){const el=$$("[data-g]",v).find((x)=>x.dataset.g===target);if(el)requestAnimationFrame(()=>{el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});el.classList.add("pg-hl");$(".pg-t",el).focus({preventScroll:true});setTimeout(()=>el.classList.remove("pg-hl"),2600)})}
+}
+
+/* v153: ссылка #promos:<id группы> обрабатывается один раз за переход (сброс при смене хэша; слушатель регистрируется раньше render) */
+window.addEventListener("hashchange",()=>{vPromos._hs=""});
+
+/* ---------- генерации (статистика) ---------- */
+const N=(x)=>x?`<b>${x.req}</b> <small>/ ${x.n}</small>`:'<span class="zero">0</span>', MODE={var:"варианты",pr:"тренажёр",like:"похожие",swap:"замены"};
+let G=null;
+async function vStats(){
+  if(!$("#mon")){$("#view").innerHTML=`<h2>Генерации ЕГЭ и ОГЭ по пользователям</h2><p class="mut" style="margin:0">Запрос — одно нажатие «Собрать вариант», «Тренажёр», «Похожие» или «Заменить задание». Рядом — сколько заданий выдано.</p>
+    <div class="kp" id="gk" style="margin-top:14px"></div><div class="bar"><input id="q" type="search" placeholder="Поиск по почте"><select id="mon" aria-label="Месяц"></select><select id="sort" aria-label="Сортировка"><option value="m">Сначала активные за месяц</option><option value="t">Сначала активные за всё время</option><option value="c">Сначала новые пользователи</option></select></div><div id="out"><p class="mut">Загружаю…</p></div>`;
+    const s=$("#mon"),t=new Date();for(let i=0;i<12;i++){const x=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()-i,1)),v=x.toISOString().slice(0,7);s.insertAdjacentHTML("beforeend",`<option value="${v}">${x.toLocaleDateString("ru-RU",{month:"long",year:"numeric"})}</option>`)}
+    $("#q").oninput=drawStats;$("#sort").onchange=drawStats;$("#mon").onchange=()=>vStats().catch(err)}
+  G=await api("/api/admin/stats?month="+$("#mon").value);drawStats()}
+function sum(L,k,ex,f){return L.reduce((a,u)=>a+((u[k][ex]||{})[f]||0),0)}
+function drawStats(){if(!G)return;const q=$("#q").value.trim().toLowerCase(),so=$("#sort").value;
+  let L=G.users.filter((u)=>!q||u.email.toLowerCase().includes(q)||(u.name||"").toLowerCase().includes(q));
+  const m=(u)=>((u.month.ege||{}).req||0)+((u.month.oge||{}).req||0),t=(u)=>((u.total.ege||{}).req||0)+((u.total.oge||{}).req||0);
+  L.sort(so==="c"?(a,b)=>b.created-a.created:so==="t"?(a,b)=>t(b)-t(a):(a,b)=>m(b)-m(a)||t(b)-t(a));
+  const act=G.users.filter((u)=>m(u)>0).length;
+  $("#gk").innerHTML=`<div><span>Генерировали в этом месяце</span><b>${act}</b></div><div><span>Запросов ЕГЭ за месяц</span><b>${sum(G.users,"month","ege","req")}</b></div><div><span>Запросов ОГЭ за месяц</span><b>${sum(G.users,"month","oge","req")}</b></div><div><span>Заданий выдано за месяц</span><b>${sum(G.users,"month","ege","n")+sum(G.users,"month","oge","n")}</b></div>`;
+  const md=(u,ex)=>Object.entries(MODE).map(([k,n])=>u.modes[ex+":"+k]?`${n}: ${u.modes[ex+":"+k]}`:"").filter(Boolean).join(", ");
+  $("#out").innerHTML=L.length?`<div class="tw"><table><thead><tr><th>Имя и почта</th><th>Кто</th><th>Тариф</th><th>С нами с</th><th class="n">ЕГЭ за месяц</th><th class="n">ОГЭ за месяц</th><th class="n">ЕГЭ всего</th><th class="n">ОГЭ всего</th><th>Последняя генерация</th></tr></thead><tbody>${L.map((u)=>{const last=Math.max((u.total.ege||{}).last||0,(u.total.oge||{}).last||0);
+    return `<tr><td>${u.name?`<b>${E(u.name)}</b><br><small class="mut">${E(u.email)}</small>`:E(u.email)}</td><td>${ROLE[u.role]||""}</td><td><span class="pill ${u.tier}">${TIER[u.tier]}</span>${u.until?` <small class="mut">до ${d(u.until)}</small>`:""}</td><td>${d(u.created)}</td><td class="n" title="${E(md(u,"ege"))}">${N(u.month.ege)}</td><td class="n" title="${E(md(u,"oge"))}">${N(u.month.oge)}</td><td class="n">${N(u.total.ege)}</td><td class="n">${N(u.total.oge)}</td><td>${last?d(last):'<span class="zero">—</span>'}</td></tr>`}).join("")}</tbody></table></div><p class="mut" style="font-size:13px">В ячейках: запросов / заданий. Наведите на число за месяц — увидите разбивку по режимам.</p>`:'<p class="mut">Никого не нашлось.</p>'}
+
+/* ---------- аналитика: ученики и репетиторы, кто чем пользуется ---------- */
+const SECN={home:"Главная ученика",dash:"Обзор",cal:"Календарь",students:"Ученики",lessons:"Уроки",pay:"Оплаты",plan:"Программа",mat:"Материалы 1–11",oge:"Справочник ОГЭ",ege:"Справочник ЕГЭ",bank:"Банк заданий",gen:"Генератор",news:"Новости",cards:"Карточки",billing:"Тариф",print:"Печать",solve:"«Прорешай сам»",photo:"Задача по фото",mock:"Пробный ЕГЭ",fav:"Избранное"};
+const SECT=new Set(["dash","cal","students","lessons","pay","plan"]);
+function plural(n,a,b,c){n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k>1&&k<5?b:k===1?a:c}
+function usesChips(L){return L&&L.length?`<div class="chips">${L.map(([s,n])=>`<span title="${n} ${plural(n,"раз","раза","раз")}">${E(SECN[s]||s)}</span>`).join("")}</div>`:'<span class="zero">—</span>'}
+let AD=30;
+function donut(a,b){const t=a+b||1,R=46,C=2*Math.PI*R,la=C*a/t;
+  return `<svg class="donut" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Ученики ${a}, репетиторы ${b}"><circle cx="60" cy="60" r="${R}" stroke="var(--bd)"/>${b?`<circle cx="60" cy="60" r="${R}" stroke="var(--ct)" stroke-dasharray="${C-la} ${C}" stroke-dashoffset="${-la}" transform="rotate(-90 60 60)"/>`:""}${a?`<circle cx="60" cy="60" r="${R}" stroke="var(--cs)" stroke-dasharray="${la} ${C}" transform="rotate(-90 60 60)"/>`:""}<text x="60" y="58" text-anchor="middle" style="font:600 20px Unbounded,system-ui;fill:var(--tx)">${a+b}</text><text x="60" y="76" text-anchor="middle" style="font:12px 'Golos Text',system-ui;fill:var(--mut)">всего</text></svg>`}
+function bars(series,key){const W=640,H=150,P=24,n=series.length,bw=(W-P)/n,mx=Math.max(1,...series.map((x)=>x[key].student+x[key].tutor));
+  const step=mx<=4?1:Math.ceil(mx/4),top=Math.ceil(mx/step)*step,y=(v)=>H-v/top*(H-12);
+  let g="";for(let v=0;v<=top;v+=step)g+=`<line class="gl" x1="${P}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${P-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const lab=(i)=>{const d=series[i].d;return d.slice(8,10)+"."+d.slice(5,7)},every=Math.ceil(n/8);
+  const b=series.map((x,i)=>{const s=x[key].student,t=x[key].tutor,X=P+i*bw+bw*.18,w=Math.max(2,bw*.64),tip=`${lab(i)}: ученики ${s}, репетиторы ${t}`;
+    return `<g><title>${tip}</title>${t?`<rect class="t" x="${X}" y="${y(t)}" width="${w}" height="${H-y(t)}" rx="2"/>`:""}${s?`<rect class="s" x="${X}" y="${y(s+t)}" width="${w}" height="${y(t)-y(s+t)}" rx="2"/>`:""}</g>${i%every===0?`<text x="${X+w/2}" y="${H+16}" text-anchor="middle">${lab(i)}</text>`:""}`}).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H+22}" role="img" aria-label="${key==="reg"?"Регистрации":"Активные"} по дням">${g}${b}</svg>`}
+const KEY='<div class="key"><span><i style="background:var(--cs)"></i>ученики</span><span><i style="background:var(--ct)"></i>репетиторы</span></div>';
+async function vAnalytics(){
+  const a=await api("/api/admin/analytics?days="+AD);if(TAB!=="analytics")return;
+  const sum=(k)=>a.series.reduce((x,y)=>x+y[k].student+y[k].tutor,0);
+  const secs=Object.entries(a.sections).map(([k,v])=>({k,v,tot:v.student.opens+v.tutor.opens})).sort((x,y)=>y.tot-x.tot);
+  const mxO=Math.max(1,...secs.map((x)=>Math.max(x.v.student.opens,x.v.tutor.opens)));
+  const ln=(c,v)=>`<div class="bar2 ${c}"><i style="width:${v.opens?Math.max(1,Math.round(v.opens/mxO*65)):0}%"></i>${v.users?`${v.users} ${plural(v.users,"чел.","чел.","чел.")} · ${v.opens} ${plural(v.opens,"открытие","открытия","открытий")}`:'<span class="zero">—</span>'}</div>`;
+  const gr=(g)=>`<td class="n"><b>${g.req}</b></td><td class="n">${g.n}</td><td class="n">${g.ege}</td><td class="n">${g.oge}</td>`;
+  const md=(g)=>Object.entries(g.modes).map(([k,v])=>`${MODE[k]||E(k)}: ${v}`).join(", ")||"—";
+  const R=a.roles,pct=(x,t)=>t?Math.round(x/t*100)+"%":"0%";
+  $("#view").innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h2>Аналитика</h2><p class="mut" style="margin:0">Кто зарегистрировался учеником, кто репетитором, и какими разделами пользуются. Разделы считаются с версии 29: одно открытие раздела — не чаще раза в 2 минуты.</p></div>
+    <div class="seg" id="ad">${[7,30,90].map((n)=>`<button data-d="${n}" class="${AD===n?"on":""}">${n} дней</button>`).join("")}</div></div>
+  <div class="an-g">
+    <div class="an-c s5"><h3>Кто зарегистрирован</h3><p class="mut" style="margin:0">Роль выбирается при регистрации.</p>
+      <div class="split">${donut(R.student,R.tutor)}<div class="lg">
+        <div><i style="background:var(--cs)"></i><span>Ученики</span><b>${R.student}</b><small>${pct(R.student,R.student+R.tutor)} · платных ${a.paid.student} · новых за ${a.days} дн: ${a.newIn.student}</small></div>
+        <div><i style="background:var(--ct)"></i><span>Репетиторы</span><b>${R.tutor}</b><small>${pct(R.tutor,R.student+R.tutor)} · платных ${a.paid.tutor} · новых за ${a.days} дн: ${a.newIn.tutor}</small></div></div></div></div>
+    <div class="an-c s7"><h3>Регистрации по дням</h3><p class="mut" style="margin:0">За ${a.days} дней: ${sum("reg")} — учеников ${a.newIn.student}, репетиторов ${a.newIn.tutor}.</p>${KEY}${bars(a.series,"reg")}</div>
+    <div class="an-c s7"><h3>Активные по дням</h3><p class="mut" style="margin:0">Сколько человек открывали разделы. За ${a.days} дней были активны: учеников ${a.activeIn.student}, репетиторов ${a.activeIn.tutor}.</p>${KEY}${bars(a.series,"act")}</div>
+    <div class="an-c s5"><h3>Генерации по ролям</h3><p class="mut" style="margin:0 0 10px">Запросы к генератору за ${a.days} дней.</p><div class="tw"><table class="gtab"><thead><tr><th></th><th class="n">Запросов</th><th class="n">Заданий</th><th class="n">ЕГЭ</th><th class="n">ОГЭ</th></tr></thead><tbody><tr><td>${ROLE.student}</td>${gr(a.gens.student)}</tr><tr><td>${ROLE.tutor}</td>${gr(a.gens.tutor)}</tr></tbody></table></div><p class="mut" style="margin:10px 0 0">Режимы — ученики: ${md(a.gens.student)}; репетиторы: ${md(a.gens.tutor)}.</p></div>
+    <div class="an-c"><h3>Чем пользуются</h3><p class="mut" style="margin:0">По каждому разделу: сколько учеников и репетиторов его открывали и сколько раз — за ${a.days} дней.</p>${KEY}
+      ${secs.length?`<div class="uses">${secs.map((x)=>`<div class="use"><div class="nm">${E(SECN[x.k]||x.k)}${SECT.has(x.k)?"<small>журнал репетитора</small>":""}</div>${ln("s",x.v.student)}${ln("t",x.v.tutor)}</div>`).join("")}</div>`:'<div class="empty"><b>Пока нет данных</b>Появятся, когда пользователи начнут открывать разделы после обновления.</div>'}</div>
+    <div class="an-c"><h3>Самые активные</h3><p class="mut" style="margin:0 0 10px">Нажмите на строку — откроется карточка пользователя.</p>${a.top.length?`<div class="tw"><table><thead><tr><th>Имя и почта</th><th>Кто</th><th>Тариф</th><th class="n">Открытий</th><th class="n">Дней</th><th>Чем пользуется</th><th>Последний раз</th></tr></thead><tbody>${a.top.map((u)=>`<tr class="cl" data-id="${u.id}" tabindex="0"><td><b>${E(u.email)}</b></td><td>${ROLE[u.role]}</td><td>${tierPill(u)}</td><td class="n"><b>${u.opens}</b></td><td class="n">${u.days}</td><td>${usesChips(u.uses)}</td><td>${dt(u.last)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty"><b>Пока никого</b></div>'}</div>
+  </div>`;
+  $$("#ad button").forEach((b)=>b.onclick=()=>{AD=+b.dataset.d;vAnalytics().catch(err)});
+  $$("#view tr.cl").forEach((r)=>{r.onclick=()=>openUser(r.dataset.id);r.onkeydown=(e)=>{if(e.key==="Enter")openUser(r.dataset.id)}})}
+
+/* ---------- обратная связь ---------- */
+let fbAll=false;const FBK={bug:["Ошибка на сайте","bad"],task:["Ошибка в задании","bad"],idea:["Идея","ok"],question:["Вопрос",""]};
+async function vFeedback(){const j=await api("/api/admin/feedback"+(fbAll?"?all=1":""));refreshSummary();
+  $("#view").innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:240px"><h2>Обратная связь</h2><p class="mut" style="margin:0">Сообщения из кнопки «Сообщить об ошибке» в кабинете и в банке заданий. Новые приходят и на почту администратора. Контакт поддержки на сайте — Telegram <a href="https://t.me/nnyakimov" target="_blank" rel="noopener">@nnyakimov</a>.</p></div>
+    <div class="seg"><button data-a="0" class="${fbAll?"":"on"}">Новые</button><button data-a="1" class="${fbAll?"on":""}">Все</button></div></div>
+    <div class="rq" style="margin-top:14px">${j.items.length?j.items.map((f)=>{const k=FBK[f.kind]||[f.kind,""];return `<div class="rc ${f.status==="new"?"new":""}" data-id="${f.id}"><div><div class="who">${E(f.email||"—")} ${f.role?ROLE[f.role]||"":""}</div>
+      <div class="meta"><span class="pill ${k[1]}">${E(k[0])}</span> · ${dt(f.at)}${f.page?` · <code>${E(f.page)}</code>`:""}${f.status==="done"?' · <span class="pill ok">разобрано</span>':""}</div>
+      <div class="note" style="white-space:pre-wrap">${E(f.text)}</div>${f.uid?`<div style="margin-top:8px"><button class="b gh sm" data-u="${f.uid}">Карточка пользователя</button></div>`:""}</div>
+      <div class="act"><div class="row">${f.status==="new"?'<button class="b ok" data-done>Разобрано</button>':'<button class="b gh" data-new>Вернуть в новые</button>'}</div></div></div>`}).join(""):`<div class="empty"><b>${fbAll?"Сообщений пока не было":"Новых сообщений нет"}</b>Когда кто-то сообщит об ошибке или задаст вопрос, сообщение появится здесь.</div>`}</div>`;
+  $$(".seg button",$("#view")).forEach((b)=>b.onclick=()=>{fbAll=b.dataset.a==="1";vFeedback().catch(err)});
+  $$(".rc",$("#view")).forEach((c)=>{const id=+c.dataset.id;$("[data-u]",c)?.addEventListener("click",(e)=>openUser(e.target.dataset.u));
+    $("[data-done]",c)?.addEventListener("click",async()=>{try{await api("/api/admin/feedback",{id,status:"done"});toast("Отмечено как разобранное");vFeedback().catch(err)}catch(e){toast(e.message,1)}});
+    $("[data-new]",c)?.addEventListener("click",async()=>{try{await api("/api/admin/feedback",{id,status:"new"});vFeedback().catch(err)}catch(e){toast(e.message,1)}})})}
+
+/* ---------- маршрутизация ---------- */
+/* ---------- защита аккаунта и копии базы ---------- */
+const kb=(n)=>n>1048576?(n/1048576).toFixed(1)+" МБ":Math.max(1,Math.round(n/1024))+" КБ";
+async function vSecurity(){
+  const [t,bk]=await Promise.all([api("/api/me/2fa"),api("/api/admin/backups")]);
+  $("#cSec").hidden=t.on;
+  $("#view").innerHTML=`<h2 style="margin:0 0 6px">🔐 Двухэтапный вход</h2>
+  ${t.on?`<div class="note" style="background:#E9F8F0">✅ <b>Включён.</b> Для входа в ваш аккаунт нужны пароль <b>и</b> код из приложения на телефоне. Резервных кодов осталось: <b>${t.left}</b>.</div>
+    <div class="row" style="margin-top:10px"><button class="b gh" id="s2off">Выключить двухэтапный вход</button></div>`
+  :`<div class="note" style="background:#FFF4E0">⚠️ <b>Выключен.</b> Сейчас в админку можно войти, зная только пароль. Включите — это 2 минуты.</div>
+    <ol style="margin:10px 0 0 18px;line-height:1.6"><li>Установите на телефон <b>Яндекс Ключ</b> или <b>Google Authenticator</b> (бесплатно, App Store / Google Play).</li><li>Нажмите кнопку ниже, отсканируйте QR-код приложением.</li><li>Введите 6 цифр из приложения и сохраните резервные коды.</li></ol>
+    <div class="row" style="margin-top:10px"><button class="b ok" id="s2on">Включить двухэтапный вход</button></div>`}
+  <div id="s2box"></div>
+  <h2 style="margin:26px 0 6px">💾 Копии базы данных</h2>
+  <p class="mut" style="margin:0 0 8px">Сайт сам делает копию каждую ночь после 3:00 по Москве и хранит последние 14. Лежат на сервере в папке <code>/opt/tutor-app/data/backups</code>. Раз в неделю скачивайте свежую копию к себе на компьютер или в облако — если сервер пропадёт целиком, она спасёт данные.</p>
+  <div class="row"><button class="b ok" id="bkNow">Сделать копию сейчас</button></div>
+  ${bk.list.length?`<table class="tbl" style="margin-top:10px;width:100%"><tr><th style="text-align:left">Копия</th><th style="text-align:left">Когда</th><th style="text-align:left">Размер</th><th></th></tr>${bk.list.map((b)=>`<tr><td>${E(b.name)}</td><td>${dt(b.at)}</td><td>${kb(b.size)}</td><td><a class="b gh sm" href="/api/admin/backup?name=${encodeURIComponent(b.name)}" download>Скачать</a></td></tr>`).join("")}</table>`
+  :`<div class="empty" style="margin-top:10px">Копий пока нет — первая появится сегодня ночью, или нажмите «Сделать копию сейчас».</div>`}`;
+  $("#bkNow").onclick=async()=>{try{const r=await api("/api/admin/backups",{});toast("Копия сохранена: "+r.made.name);vSecurity().catch(err)}catch(e){toast(e.message,1)}};
+  $("#s2off")?.addEventListener("click",async()=>{const pw=await ask({title:"Выключить двухэтапный вход",text:"Введите пароль от аккаунта",input:"Пароль",type:"password",ok:"Дальше"});if(!pw)return;
+    const code=await ask({title:"Код из приложения",text:"Введите 6 цифр из приложения или резервный код",input:"123456",ok:"Выключить",danger:true});if(!code)return;
+    try{await api("/api/me/2fa/disable",{password:pw,code});toast("Двухэтапный вход выключен");vSecurity().catch(err)}catch(e){toast(e.message,1)}});
+  $("#s2on")?.addEventListener("click",async()=>{const pw=await ask({title:"Включить двухэтапный вход",text:"Для подтверждения введите пароль от аккаунта",input:"Пароль",type:"password",ok:"Дальше"});if(!pw)return;
+    let r;try{r=await api("/api/me/2fa/setup",{password:pw})}catch(e){toast(e.message,1);return}
+    $("#s2box").innerHTML=`<div class="card" style="margin-top:12px;display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+      <div style="width:200px;height:200px;border-radius:14px;overflow:hidden;border:1px solid var(--bd);flex:none" aria-label="QR-код для приложения">${r.qr}</div>
+      <div style="flex:1;min-width:240px"><p style="margin:0 0 6px"><b>1.</b> В приложении нажмите «+» → «Сканировать QR-код» и наведите камеру.</p>
+      <p class="mut" style="margin:0 0 10px;font-size:13px">Не сканируется? Добавьте вручную ключ: <code style="user-select:all;word-break:break-all">${E(r.secret.replace(/(.{4})/g,"$1 ").trim())}</code></p>
+      <p style="margin:0 0 6px"><b>2.</b> Введите 6 цифр, которые показало приложение:</p>
+      <div class="row"><input id="s2c" inputmode="numeric" maxlength="6" placeholder="123456" style="width:140px;font-size:20px;letter-spacing:4px;text-align:center"><button class="b ok" id="s2go">Подтвердить</button></div></div></div>`;
+    $("#s2c").focus();
+    const go=async()=>{try{const x=await api("/api/me/2fa/enable",{code:$("#s2c").value.replace(/\D/g,"")});
+      $("#s2box").innerHTML=`<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">✅ Готово! Сохраните резервные коды</h3><p style="margin:0 0 10px">Если потеряете телефон, войти можно одним из этих кодов (каждый — один раз). Запишите их на бумагу или сохраните в заметках — <b>больше они не покажутся</b>.</p>
+        <pre id="s2codes" style="font:600 17px/1.7 ui-monospace,monospace;background:var(--bg);padding:12px 16px;border-radius:12px;columns:2;margin:0">${x.codes.map(E).join("\n")}</pre>
+        <div class="row" style="margin-top:10px"><button class="b gh" id="s2cp">Скопировать коды</button><button class="b ok" id="s2done">Я сохранил коды</button></div></div>`;
+      $("#s2cp").onclick=()=>{navigator.clipboard?.writeText(x.codes.join("\n")).then(()=>toast("Коды скопированы"))};
+      $("#s2done").onclick=()=>vSecurity().catch(err);
+      $(".note",$("#view")).outerHTML='<div class="note" style="background:#E9F8F0">✅ <b>Включён.</b></div>'; $("#s2on")?.closest(".row")?.remove(); $("ol",$("#view"))?.remove(); $("#cSec").hidden=true;
+    }catch(e){toast(e.message,1)}};
+    $("#s2go").onclick=go;$("#s2c").onkeydown=(e)=>{if(e.key==="Enter")go()}});
+}
+const VIEWS={security:vSecurity,requests:vRequests,feedback:vFeedback,analytics:vAnalytics,users:vUsers,blocks:vBlocks,stats:vStats,promos:vPromos,surveys:()=>window.vSurveys(),log:vLog};
+function render(keep){const t=(location.hash||"").slice(1).split(":")[0];const tab=VIEWS[t]?t:(S.requests?"requests":"analytics");
+  if(tab!==TAB){$("#view").innerHTML='<p class="mut">Загружаю…</p>';TAB=tab}
+  $$("#tb a").forEach((a)=>a.classList.toggle("on",a.dataset.t===tab));
+  VIEWS[tab]().catch(err)}
+window.addEventListener("hashchange",()=>render());
+(async()=>{try{S=await api("/api/admin/summary");kpis()}catch(e){err(e);return}render();api("/api/me/2fa").then((t)=>{$("#cSec").hidden=t.on}).catch(()=>{})})();
+</script>
+<script src="/js/theme.js"></script>
+</body>
+</html>

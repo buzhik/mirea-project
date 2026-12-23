@@ -1,0 +1,9 @@
+**/node_modules
+**/.env
+server/test
+src
+scripts
+deploy/backups
+*.zip
+deploy/surveys/codes-*.txt
+**/survey.key

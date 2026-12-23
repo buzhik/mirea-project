@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тариф и аккаунт — Scorly</title>
+<meta name="theme-color" content="#5A46DE">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script src="/js/blocked.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<style>body[data-role=student] .tonly{display:none!important}body:not([data-role=student]) .sonly{display:none!important}</style>
+</head>
+<body>
+<header class="hero"><div class="in"><a class="logo" href="/"><img src="/icons/icon.svg" alt="">Scorly</a><a class="back" href="/" id="back">← К журналу</a></div></header>
+<main class="wrap">
+  <section class="card" id="cur" aria-live="polite"><p class="mut">Загружаю…</p></section>
+
+  <section class="card" style="margin-top:16px" id="promoCard">
+    <h2 style="margin-bottom:6px">Промокод</h2>
+    <p class="mut" style="margin:0 0 10px">Есть промокод от друга или от нас? Введите его — подписка включится сразу, а скидка применится к оплате.</p>
+    <form id="promoF" class="row" style="display:flex;gap:8px;flex-wrap:wrap" autocomplete="off">
+      <input type="text" id="promoIn" maxlength="32" placeholder="Например, DRUG-2027" style="flex:1;min-width:180px;text-transform:uppercase" aria-label="Промокод">
+      <button type="submit" id="promoB">Применить</button>
+    </form>
+    <div class="msg" id="promoMsg" role="status"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Тарифы</h2>
+    <p class="mut" style="margin:0"><span class="tonly">Расписание, ученики и оплаты — бесплатно. </span><span class="sonly">Справочник, уроки и тренажёр — бесплатно. </span>Поиск задачи в банке и подбор таких же заданий — бесплатно на любом тарифе. Pro открывает весь банк, варианты, доску и помощника к задачам. В «Максимуме» и «Ультиме» сильная нейросеть решает <b>ваши</b> задачи и фото по шагам, объясняет и сама составляет похожие.</p>
+    <div class="plans">
+      <div class="plan">
+        <b>Старт</b><div class="price">0 ₽</div>
+        <ul><li class="sonly">справочник ОГЭ и ЕГЭ, уроки 1–11 класса, «Прорешай сам»</li><li class="tonly">до <span data-l="free.students">5</span> учеников</li><li><span data-l="free.tasks">20</span> заданий ОГЭ/ЕГЭ в месяц</li><li class="tonly">календарь, оплаты, программа</li><li class="sonly">первые страницы банка заданий</li><li>поиск задачи в банке и подбор таких же</li></ul>
+      </div>
+      <div class="plan best" data-tier="pro">
+        <b>Pro</b><div class="price"><span id="pm">449</span> ₽ <small>/ мес</small></div>
+        <ul><li>весь банк — больше 15 000 заданий, проверка ответа</li><li><b>Помощник</b>: <span data-l="pro.helpDay">20</span> в день — «Где ошибка?», «Объясни проще»</li><li><span data-l="pro.tasks">500</span> заданий генератора в месяц</li><li>полные варианты, печать с ответами</li><li>доска, пробный ЕГЭ</li><li class="tonly">до <span data-l="pro.students">1000</span> учеников, ДЗ</li></ul>
+        <button class="pay" data-plan="month" data-tier="pro">Оплатить месяц</button>
+        <button class="pay sec" data-plan="year" data-tier="pro"><span>Год — <span id="py">4490</span> ₽ (≈ <span id="pyM">374</span> ₽/мес)</span></button>
+      </div>
+      <div class="plan mx" data-tier="max">
+        <b>Максимум</b><div class="price"><span id="xm">749</span> ₽ <small>/ мес</small></div>
+        <ul><li><b>Сильная нейросеть</b>: <span data-l="max.genDay">5</span> раз в день — решает <b>ваши</b> задачи и фото по шагам, объясняет, составляет похожие</li><li><b>Помощник</b>: <span data-l="max.helpDay">30</span> в день</li><li class="tonly">уроки с ИИ (урок = 3)</li><li>всё из Pro</li></ul>
+        <button class="pay" data-plan="mmonth" data-tier="max">Оплатить месяц</button>
+        <button class="pay sec" data-plan="myear" data-tier="max"><span>Год — <span id="xy">7490</span> ₽ (≈ <span id="xyM">624</span> ₽/мес)</span></button>
+      </div>
+      <div class="plan ult" data-tier="ultima">
+        <b>Ультима</b><div class="price"><span id="um">999</span> ₽ <small>/ мес</small></div>
+        <ul><li><b>Сильная нейросеть</b>: <span data-l="ultima.genDay">10</span> раз в день</li><li><b>Помощник</b>: <span data-l="ultima.helpDay">40</span> в день</li><li><span data-l="ultima.tasks">5000</span> заданий генератора, <span data-l="ultima.storageMb">10000</span> МБ под файлы</li><li>всё из Максимума</li></ul>
+        <button class="pay" data-plan="umonth" data-tier="ultima">Оплатить месяц</button>
+        <button class="pay sec" data-plan="uyear" data-tier="ultima"><span>Год — <span id="uy">9990</span> ₽ (≈ <span id="uyM">833</span> ₽/мес)</span></button>
+      </div>
+    </div>
+    <label for="note" id="notel" style="font-weight:500"><span class="tonly">Кого и к чему готовите?</span><span class="sonly">К какому экзамену готовитесь?</span> <span class="mut">(необязательно, поможет быстрее открыть доступ)</span></label>
+    <input type="text" id="note" maxlength="500" placeholder="Например: 6 учеников, ОГЭ и ЕГЭ профиль">
+    <div class="msg" id="pmsg" role="alert"></div>
+    <p class="mut" style="font-size:13px;margin:14px 0 0">Оплата картой или через СБП. Чек приходит на почту. Подписка не продлевается сама — вы просто оплачиваете следующий период, когда нужно. При переходе на тариф выше оставшиеся дни не сгорают: они пересчитываются в дни нового тарифа по цене.</p>
+  </section>
+
+  <section class="card" style="margin-top:16px" id="cmp" hidden>
+    <h2>Что входит в тарифы</h2>
+    <div style="overflow-x:auto"><table class="cmp">
+      <tr><th></th><th>Старт</th><th>Pro</th><th>Максимум</th><th>Ультима</th></tr>
+      <tr><td>Цена</td><td>0 ₽</td><td><span data-p="month">449</span> ₽/мес</td><td><span data-p="mmonth">749</span> ₽/мес</td><td><span data-p="umonth">999</span> ₽/мес</td></tr>
+      <tr class="sonly"><td>Справочник, уроки 1–11 класса, «Прорешай сам»</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Банк заданий по номерам, проверка своего ответа</td><td>первые страницы</td><td>весь</td><td>весь</td><td>весь</td></tr>
+      <tr class="tonly"><td>Ученики, расписание, уроки, оплаты</td><td>до <span data-l="free.students">5</span> учеников</td><td>до <span data-l="pro.students">1000</span></td><td>до <span data-l="max.students">1000</span></td><td>до <span data-l="ultima.students">1000</span></td></tr>
+      <tr><td>Задания генератора ОГЭ/ЕГЭ</td><td><span data-l="free.tasks">20</span> в месяц</td><td><span data-l="pro.tasks">500</span> в месяц</td><td><span data-l="max.tasks">3000</span> в месяц</td><td><span data-l="ultima.tasks">5000</span> в месяц</td></tr>
+      <tr><td>Полный вариант, печать, доска, общие доски</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Помощник к задачам банка и ДЗ: подсказка, «Где ошибка?», «Объясни проще», вопросы</td><td><span data-l="free.helpDay">3</span> в день</td><td><span data-l="pro.helpDay">20</span> в день</td><td><span data-l="max.helpDay">30</span> в день</td><td><span data-l="ultima.helpDay">40</span> в день</td></tr>
+      <tr><td>Сильная нейросеть: решение своих задач и фото по шагам, похожие задачи</td><td>—</td><td>—</td><td><span data-l="max.genDay">5</span> в день (до <span data-l="max.genMonth">100</span> в месяц)</td><td><span data-l="ultima.genDay">10</span> в день (до <span data-l="ultima.genMonth">150</span> в месяц)</td></tr>
+      <tr class="tonly"><td>Уроки и план на год с ИИ</td><td>—</td><td>—</td><td>✓ (урок = 3 генерации)</td><td>✓ (урок = 3 генерации)</td></tr>
+      <tr><td>Файлы (PDF, фото), МБ</td><td><span data-l="free.storageMb">50</span></td><td><span data-l="pro.storageMb">1000</span></td><td><span data-l="max.storageMb">5000</span></td><td><span data-l="ultima.storageMb">10000</span></td></tr>
+    </table></div>
+  </section>
+
+  <section class="card" style="margin-top:16px" id="account">
+    <h2>Аккаунт</h2>
+    <p class="mut" id="who" style="margin:0"></p>
+    <p id="myid" style="margin:8px 0 0;display:none">Ваш ID: <b id="myidv" style="font-variant-numeric:tabular-nums;letter-spacing:.04em"></b> <button type="button" id="myidc" style="font-size:12.5px;padding:3px 10px;border-radius:999px">Скопировать</button> <span class="mut" style="font-size:13px">— сообщите его <span class="sonly">репетитору</span><span class="tonly">ученику</span>, чтобы связать аккаунты во вкладке «ДЗ»</span></p>
+    <form id="nmf" style="margin-top:14px" autocomplete="on">
+      <b>Имя и фамилия</b> <span class="mut" style="font-size:13px">— так вас видят <span class="tonly">ученики</span><span class="sonly">репетиторы</span></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input type="text" id="nmF" autocomplete="given-name" maxlength="40" placeholder="Имя" aria-label="Имя" style="flex:1;min-width:140px;width:auto"><input type="text" id="nmL" autocomplete="family-name" maxlength="40" placeholder="Фамилия" aria-label="Фамилия" style="flex:1;min-width:140px;width:auto"><button class="sec" type="submit">Сохранить</button></div>
+      <div class="msg" id="nmmsg" role="alert"></div>
+    </form>
+    <div class="grid2">
+      <form id="pwf">
+        <b>Сменить пароль</b>
+        <label for="old">Текущий пароль</label><input id="old" type="password" autocomplete="current-password">
+        <label for="neu">Новый пароль</label><input id="neu" type="password" autocomplete="new-password" minlength="8">
+        <button class="sec full" type="submit">Сохранить пароль</button>
+        <div class="msg" id="pwmsg" role="alert"></div>
+      </form>
+      <div>
+        <b>Данные</b>
+        <p class="mut" style="font-size:14px">Скачайте все свои данные одним файлом<span class="tonly"> — учеников, занятия, оплаты, материалы</span>.</p>
+        <a class="btn sec" href="/api/export" download>Скачать мои данные</a>
+        <p style="margin-top:18px"><button class="sec" id="out" type="button">Выйти из аккаунта</button></p>
+        <details style="margin-top:18px"><summary class="mut" style="cursor:pointer">Удалить аккаунт</summary>
+          <p class="mut" style="font-size:14px">Аккаунт и все данные будут удалены без возможности восстановления. Оплаченный период не возвращается автоматически — напишите в поддержку.</p>
+          <label for="delpw">Пароль для подтверждения</label><input id="delpw" type="password" autocomplete="current-password">
+          <button class="danger full" id="del" type="button">Удалить навсегда</button>
+          <div class="msg" id="delmsg" role="alert"></div>
+        </details>
+      </div>
+    </div>
+    <div id="tfa" style="margin-top:20px;border-top:1px solid var(--bd,#e5e2f5);padding-top:16px">
+      <b>🔐 Двухэтапный вход</b>
+      <p class="mut" style="font-size:14px;margin:6px 0" id="tfaS">Проверяю…</p>
+      <div id="tfaBox"></div>
+    </div>
+  </section>
+  <p class="foot"><a href="/legal/privacy.html">Конфиденциальность</a> · <a href="/legal/offer.html">Оферта</a></p>
+</main>
+<script>
+// v95: двухэтапный вход (код из приложения на телефоне) — для всех пользователей
+(function(){
+  const $ = (id) => document.getElementById(id), E = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const call = async (m, u, b) => { const r = await fetch(u, { method: m, credentials: "same-origin", headers: { "content-type": "application/json", "x-requested-with": "tutor" }, body: b ? JSON.stringify(b) : undefined }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.message || "Ошибка " + r.status); return j; };
+  const box = () => $("tfaBox"), st = () => $("tfaS");
+  const pwRow = (id, btn, cls) => `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="${id}" type="password" autocomplete="current-password" placeholder="Пароль от аккаунта" style="flex:1;min-width:180px"><button type="button" class="${cls || "sec"}" id="${id}b">${btn}</button></div><div class="msg" id="${id}m" role="alert"></div>`;
+  async function paint() {
+    let t; try { t = await call("GET", "/api/me/2fa"); } catch (e) { st().textContent = "Не удалось загрузить: " + e.message; return; }
+    if (t.on) {
+      st().innerHTML = `✅ <b>Включён.</b> Для входа нужны пароль и код из приложения. Резервных кодов осталось: <b>${E(t.left)}</b>.`;
+      box().innerHTML = `<details><summary class="mut" style="cursor:pointer">Выключить двухэтапный вход</summary>${pwRow("t2p", "Дальше")}<div id="t2c" hidden><input id="t2code" inputmode="numeric" placeholder="Код из приложения или резервный" style="margin-top:6px;width:100%"><button type="button" class="danger" id="t2off" style="margin-top:6px">Выключить</button></div></details>`;
+      $("t2pb").onclick = () => { $("t2c").hidden = false; $("t2code").focus(); };
+      $("t2off").onclick = async () => { try { await call("POST", "/api/me/2fa/disable", { password: $("t2p").value, code: $("t2code").value.replace(/\s/g, "") }); paint(); } catch (e) { const m = $("t2pm"); m.textContent = e.message; m.className = "msg err"; } };
+    } else {
+      st().innerHTML = "Выключен. Включите — тогда даже зная пароль, без вашего телефона в аккаунт не войти. Нужно бесплатное приложение <b>Яндекс Ключ</b> или <b>Google Authenticator</b>.";
+      box().innerHTML = pwRow("t2p", "Включить", "");
+      $("t2pb").onclick = async () => { let r; try { r = await call("POST", "/api/me/2fa/setup", { password: $("t2p").value }); } catch (e) { const m = $("t2pm"); m.textContent = e.message; m.className = "msg err"; return; }
+        box().innerHTML = `<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:8px"><div style="width:180px;height:180px;flex:none;border-radius:12px;overflow:hidden;border:1px solid #ddd" aria-label="QR-код">${r.qr}</div>
+          <div style="flex:1;min-width:220px;font-size:14px"><p style="margin:0 0 6px">1. В приложении нажмите «+» → «Сканировать QR-код».</p><p class="mut" style="margin:0 0 8px">Или введите ключ вручную: <code style="user-select:all;word-break:break-all">${E(r.secret.replace(/(.{4})/g, "$1 ").trim())}</code></p>
+          <p style="margin:0 0 6px">2. Введите 6 цифр из приложения:</p><div style="display:flex;gap:8px"><input id="t2c6" inputmode="numeric" maxlength="6" placeholder="123456" style="width:130px;letter-spacing:3px;text-align:center"><button type="button" id="t2go">Подтвердить</button></div><div class="msg" id="t2gm" role="alert"></div></div></div>`;
+        $("t2c6").focus();
+        $("t2go").onclick = async () => { try { const x = await call("POST", "/api/me/2fa/enable", { code: $("t2c6").value.replace(/\D/g, "") });
+          box().innerHTML = `<div style="margin-top:8px"><b>✅ Готово! Сохраните резервные коды</b><p class="mut" style="font-size:14px;margin:4px 0">Если потеряете телефон, войдите одним из них (каждый — один раз). Запишите на бумагу.</p><pre style="font:600 16px/1.7 ui-monospace,monospace;background:#f4f2ff;padding:10px 14px;border-radius:10px;columns:2;margin:0">${x.codes.map(E).join("\n")}</pre><button type="button" class="sec" id="t2done" style="margin-top:8px">Я сохранил коды</button></div>`;
+          $("t2done").onclick = paint; } catch (e) { const m = $("t2gm"); m.textContent = e.message; m.className = "msg err"; } };
+      };
+    }
+  }
+  if ($("tfa")) paint();
+})();
+</script>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const H = { "content-type": "application/json", "x-requested-with": "tutor" };
+  const qs = new URLSearchParams(location.search);
+  const fmtD = (t) => new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  const rub = (n) => Number(n).toLocaleString("ru-RU");
+  const show = (el, text, ok) => { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); };
+  async function api(method, url, body) {
+    const r = await fetch(url, { method, credentials: "same-origin", headers: H, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { location.replace("/login.html?next=" + encodeURIComponent(location.pathname)); throw new Error("Войдите"); }
+    if (!r.ok) throw new Error(j.message || "Ошибка " + r.status);
+    return j;
+  }
+  function meter(name, used, lim) {
+    const p = Math.min(100, Math.round((used / Math.max(1, lim)) * 100));
+    return `<div class="meter"><div class="now"><span>${name}</span><span class="mut">${rub(used)} из ${rub(lim)}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`;
+  }
+  let ME = null;
+  function draw(m, note) {
+    ME = m; const st = m.role === "student"; document.body.dataset.role = st ? "student" : "tutor"; $("back").textContent = st ? "← К подготовке" : "← К журналу";
+    const pro = m.plan === "pro", L = m.limits, U = m.usage, tier = m.tier || (pro ? "pro" : "free"), TN = m.tierName || (pro ? "Pro" : "Старт");
+    $("who").textContent = (m.name ? m.name + " · " : "") + "Почта: " + m.email + " · с нами с " + fmtD(m.createdAt);
+    if (document.activeElement !== $("nmF") && document.activeElement !== $("nmL")) { $("nmF").value = m.firstName || ""; $("nmL").value = m.lastName || ""; }
+    if (m.code) { $("myid").style.display = ""; $("myidv").textContent = m.code; $("myidc").onclick = async () => { try { await navigator.clipboard.writeText(m.code); $("myidc").textContent = "Скопировано ✓"; } catch (e) {} }; }
+    if (m.prices) { const P = m.prices; $("pm").textContent = rub(P.month); $("py").textContent = rub(P.year); $("pyM").textContent = rub(Math.round(P.year / 12));
+      if (P.umonth) { $("um").textContent = rub(P.umonth); $("uy").textContent = rub(P.uyear); $("uyM").textContent = rub(Math.round(P.uyear / 12)); }
+      if (P.mmonth) { $("xm").textContent = rub(P.mmonth); $("xy").textContent = rub(P.myear); $("xyM").textContent = rub(Math.round(P.myear / 12)); }
+      document.querySelectorAll("[data-p]").forEach((el) => { if (P[el.dataset.p] != null) el.textContent = rub(P[el.dataset.p]); }); }
+    let h = "";
+    if (note) h += `<div class="msg ok" style="margin:0 0 14px">${note}</div>`;
+    if (m.unlimited) { h += `<div class="now"><div><h1 style="margin:0">Безлимит администратора</h1><p class="mut" style="margin:4px 0 0">Ваша почта указана в ADMIN_EMAIL: лимиты на генерации, уроки и фото не действуют. В этом месяце: заданий ${rub(U.tasks || 0)}, уроков ${rub(U.lessons || 0)}, фото ${rub(U.photos || 0)}.</p></div><span class="badge">∞</span></div>`; } else {
+    h += `<div class="now"><div><h1 style="margin:0">${pro ? "Тариф " + TN : "Бесплатный тариф"}</h1><p class="mut" style="margin:4px 0 0">${pro ? "Действует до " + fmtD(m.planUntil) : "Ограничения бесплатного тарифа действуют каждый месяц"}</p></div><span class="badge">${TN}</span></div>`;
+    h += `<div style="margin-top:14px">${meter("Задания генератора ОГЭ/ЕГЭ", U.tasks || 0, L.tasks)}${m.gen && m.gen.dayLimit ? meter("Нейросеть сегодня (решение, аналоги; урок = 3)", m.gen.day, m.gen.dayLimit) + meter("Нейросеть в этом месяце", m.gen.month, m.gen.monthLimit) : ""}${m.help && m.help.limit ? meter("Помощник сегодня", m.help.used, m.help.limit) : ""}${meter("Служебные запросы (проверка, план)", U.aux || 0, L.aux)}${meter("Файлы, МБ", m.storageUsedMb || 0, L.storageMb)}</div>`;
+    }
+    if (!pro && m.trialAvailable && !m.unlimited) h += `<button id="trial" class="full">Попробовать Pro бесплатно — ${m.prices ? m.prices.trialDays : 7} дней</button>`;
+    h += `<p class="mut" style="font-size:13px;margin:12px 0 0">Лимиты генерации обновляются 1-го числа каждого месяца.</p>`;
+    $("cur").innerHTML = h;
+    const tb = $("trial");
+    if (tb) tb.onclick = async () => { tb.disabled = true; try { draw(await api("POST", "/api/billing/trial"), "Пробный Pro включён — пользуйтесь всеми возможностями."); } catch (e) { tb.disabled = false; alert(e.message); } };
+    document.querySelectorAll("[data-l]").forEach((el) => { const [p, k] = el.dataset.l.split("."); const T = m.tiers && m.tiers[p]; if (T && T[k] != null) el.textContent = rub(T[k]); });
+    const req = m.proRequest && m.proRequest.status === "new" ? (m.proRequest.tier || "pro") : "";
+    const RANK = { free: 0, pro: 1, max: 2, ultima: 3 }, NM = { pro: "Pro", max: "Максимум", ultima: "Ультима" };
+    document.querySelectorAll(".plan[data-tier]").forEach((c) => c.classList.toggle("cur", c.dataset.tier === tier));
+    document.querySelectorAll(".pay").forEach((b) => {
+      const t = b.dataset.tier, nm = NM[t] || "Pro", yr = /year/.test(b.dataset.plan);
+      if (m.billing) { b.disabled = false; b.hidden = false; if (!yr) b.textContent = t === tier ? "Продлить на месяц" : "Оплатить месяц"; return; }
+      b.hidden = yr; if (yr) return; // без онлайн-оплаты — одна кнопка заявки на тариф
+      const lower = RANK[t] <= RANK[tier];
+      b.disabled = lower || req === t; b.textContent = t === tier ? `${nm} подключён` : lower ? "Входит в ваш тариф" : req === t ? "Заявка отправлена" : `Получить доступ к ${nm}`;
+    });
+    $("pmsg").className = "msg";
+    if (!m.billing && tier !== "max") show($("pmsg"), req ? `Заявка на ${NM[req] || "Pro"} отправлена ${fmtD(m.proRequest.at)}. Мы откроем доступ и сообщим вам${m.support ? " — " + m.support : ""}.` : "Сейчас платные тарифы открываются по заявке: нажмите «Получить доступ», и мы подключим тариф вручную.", true);
+    $("cmp").hidden = false;
+    paintPromoPrices();
+    $("note").placeholder = st ? "Например: ОГЭ в этом году, хочу на «5»" : "Например: 6 учеников, ОГЭ и ЕГЭ профиль";
+    $("note").hidden = $("notel").hidden = !!(m.billing || tier === "max" || (req && RANK[req] > RANK[tier]));
+  }
+  // ---- промокод ----
+  let PROMO = null; // { code, plans: { month: {percent, price}, ... } } — действующая скидка
+  const PRICE_EL = { month: ["pm"], year: ["py", "pyM", 12], umonth: ["um"], uyear: ["uy", "uyM", 12], mmonth: ["xm"], myear: ["xy", "xyM", 12] };
+  function paintPromoPrices() {
+    if (!ME || !ME.prices) return; const P = ME.prices;
+    for (const [k, [el, elM, div]] of Object.entries(PRICE_EL)) { const e = $(el); if (!e) continue; const d = PROMO && PROMO.plans[k];
+      e.innerHTML = d ? `${rub(d.price)} <s class="mut" style="font-size:.6em;font-weight:400">${rub(P[k])}</s>` : rub(P[k]);
+      if (elM && $(elM)) $(elM).textContent = rub(Math.round((d ? d.price : P[k]) / div)); }
+    document.querySelectorAll(".pay").forEach((b) => { b.classList.toggle("promo", !!(PROMO && PROMO.plans[b.dataset.plan])); });
+  }
+  async function applyPromo(code, quiet) {
+    code = String(code || "").trim(); if (!code) { show($("promoMsg"), "Введите промокод", false); return; }
+    $("promoB").disabled = true;
+    try {
+      const r = await api("POST", "/api/promo/redeem", { code });
+      if (r.applied) { PROMO = null; try { localStorage.removeItem("promo"); } catch (e) {} $("promoIn").value = ""; draw(r.me, "🎉 " + r.message + " Действует до " + fmtD(r.me.planUntil) + "."); show($("promoMsg"), r.message, true); }
+      else { const pr = await api("POST", "/api/promo/price", { code }); PROMO = { code: pr.code, plans: pr.plans }; try { localStorage.setItem("promo", pr.code); } catch (e) {}
+        $("promoIn").value = pr.code; paintPromoPrices();
+        show($("promoMsg"), r.message + (ME && !ME.billing ? " Онлайн-оплата пока не подключена — напишите нам, и мы учтём скидку." : " Новые цены — в тарифах ниже."), true); }
+    } catch (e) { if (!quiet) show($("promoMsg"), e.message, false); else try { localStorage.removeItem("promo"); } catch (x) {} }
+    $("promoB").disabled = false;
+  }
+  $("promoF").onsubmit = (e) => { e.preventDefault(); applyPromo($("promoIn").value); };
+
+  document.querySelectorAll(".pay").forEach((b) => b.onclick = async () => {
+    b.disabled = true;
+    if (ME && !ME.billing) {
+      try { draw(await api("POST", "/api/billing/request", { note: $("note").value || "", tier: b.dataset.tier })); } catch (e) { show($("pmsg"), e.message, false); b.disabled = false; }
+      return;
+    }
+    try { const r = await api("POST", "/api/billing/checkout", { plan: b.dataset.plan, promo: PROMO && PROMO.plans[b.dataset.plan] ? PROMO.code : "" }); try { if (PROMO) localStorage.removeItem("promo"); } catch (e) {} location.href = r.url; }
+    catch (e) { show($("pmsg"), e.message, false); b.disabled = false; }
+  });
+  async function poll(id, n = 0, byInv) {
+    try {
+      const r = await api("GET", "/api/billing/status?" + (byInv ? "inv=" : "id=") + encodeURIComponent(id));
+      if (r.status === "succeeded") { history.replaceState(null, "", "/billing.html"); return draw(r.me, "Оплата прошла — спасибо! " + (r.me.tierName || "Pro") + " действует до " + fmtD(r.me.planUntil).replace(/\.$/, "") + "."); }
+      if (r.status === "canceled") { draw(r.me); return show($("pmsg"), "Платёж отменён или не прошёл. Можно попробовать ещё раз.", false); }
+      draw(r.me, "Ждём подтверждения оплаты от банка…");
+      if (n < 40) setTimeout(() => poll(id, n + 1, byInv), 3000);
+      else show($("pmsg"), "Банк пока не подтвердил оплату. Если деньги списались, Pro включится автоматически в течение нескольких минут.", false);
+    } catch (e) { show($("pmsg"), e.message, false); }
+  }
+  $("nmf").onsubmit = async (e) => {
+    e.preventDefault();
+    try { const m = await api("POST", "/api/me/name", { firstName: $("nmF").value, lastName: $("nmL").value }); draw(m); show($("nmmsg"), "Сохранено", true); }
+    catch (er) { show($("nmmsg"), er.message, false); }
+  };
+  $("pwf").onsubmit = async (e) => {
+    e.preventDefault();
+    try { await api("POST", "/api/me/password", { old: $("old").value, new: $("neu").value }); $("old").value = $("neu").value = ""; show($("pwmsg"), "Пароль изменён. На других устройствах нужно войти заново. Уведомление об этом придёт вам на почту.", true); }
+    catch (er) { show($("pwmsg"), er.message, false); }
+  };
+  $("out").onclick = async () => { try { await api("POST", "/api/auth/logout"); } catch {} try { localStorage.removeItem("tj_role"); } catch {} location.replace("/welcome.html"); };
+  let armed = false;
+  $("del").onclick = async () => {
+    if (!armed) { armed = true; $("del").textContent = "Точно удалить? Нажмите ещё раз"; return; }
+    try { await api("DELETE", "/api/me", { password: $("delpw").value }); location.replace("/welcome.html"); }
+    catch (e) { armed = false; $("del").textContent = "Удалить навсегда"; show($("delmsg"), e.message, false); }
+  };
+  (async () => {
+    try {
+      if (qs.get("paid")) return poll(qs.get("paid"));
+      // v96: возврат со страницы Робокассы — она добавляет к адресу номер счёта InvId
+      if (qs.get("rk") === "fail") { history.replaceState(null, "", "/billing.html"); draw(await api("GET", "/api/me")); return show($("pmsg"), "Оплата не прошла или была отменена. Деньги не списаны — можно попробовать ещё раз.", false); }
+      if (/^\d{1,12}$/.test(qs.get("InvId") || qs.get("invid") || "")) return poll(qs.get("InvId") || qs.get("invid"), 0, true);
+      const m = await api("GET", "/api/me");
+      api("POST", "/api/track", { s: "billing" }).catch(() => {});
+      setTimeout(() => { let c = qs.get("promo") || ""; try { c = c || localStorage.getItem("promo") || ""; } catch (e) {} if (c) { $("promoIn").value = c; applyPromo(c, !qs.get("promo")); } }, 0);
+      draw(m, qs.get("welcome") ? (m.role === "student" ? "Аккаунт создан! Начните со справочника ЕГЭ или ОГЭ — к каждой формуле есть задания «Прорешай сам»." : "Аккаунт создан! Начните с вкладки «Ученики» в журнале.") + (m.trialAvailable ? " Pro можно попробовать бесплатно." : "") : "");
+    } catch (e) { $("cur").innerHTML = `<p class="mut">${e.message}</p>`; }
+  })();
+})();
+</script>
+<script src="/js/theme.js"></script>
+</body>
+</html>

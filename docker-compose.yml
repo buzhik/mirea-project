@@ -1,0 +1,48 @@
+# Запуск на сервере:  docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: server/.env
+    environment:
+      DATA_DIR: /data
+      PORT: "8080"
+      TRUST_PROXY: "1"
+      # v116: видеозвонки — адреса ретранслятора и его секрет (TURN_SECRET задаётся в .env рядом с этим файлом)
+      TURN_URLS: ${TURN_URLS:-turn:${DOMAIN}:3478?transport=udp,turn:${DOMAIN}:3478?transport=tcp}
+      TURN_SECRET: ${TURN_SECRET:-}
+    volumes:
+      - ./data:/data
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?укажите DOMAIN в файле .env рядом с docker-compose.yml}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+  # v116: ретранслятор видеозвонков (TURN). Нужны открытые порты: 3478 tcp+udp и 49160–49200 udp.
+  turn:
+    image: coturn/coturn:4.6.2
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TURN_SECRET: ${TURN_SECRET:-}
+      DOMAIN: ${DOMAIN:-}
+    volumes:
+      - ./deploy/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    entrypoint: ["sh", "-c", "[ -n \"$$TURN_SECRET\" ] || { echo 'TURN_SECRET не задан в .env — ретранслятор не запущен'; exec sleep infinity; }; exec turnserver -c /etc/coturn/turnserver.conf --static-auth-secret=\"$$TURN_SECRET\" --realm=\"$$DOMAIN\""]
+
+volumes:
+  caddy_data:
+  caddy_config:

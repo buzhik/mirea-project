@@ -1,0 +1,19 @@
+/* v133: страница приглашения /j/<токен> (server/src/invite.js) — без скриптов, светлая и тёмная */
+:root{--bg:#F3F2FA;--card:#fff;--tx:#1D1A2B;--mut:#6B6880;--ac:#5B3FD9;--ac2:#3E6BE3;--bd:#E3E0EE;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F0D18;--card:#191626;--tx:#ECEAF5;--mut:#A29EB8;--ac:#9B87FF;--ac2:#6E9BFF;--bd:#2C2840;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%),var(--bg);color:var(--tx);font:16px/1.55 "Golos Text",system-ui,sans-serif}
+.iv{min-height:100vh;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px))}
+.iv-card{width:min(520px,100%);background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:28px 24px;box-shadow:0 30px 70px -30px rgba(40,20,120,.35);text-align:center}
+.iv-logo{font:700 18px "Unbounded",sans-serif;background:linear-gradient(100deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:18px}
+.iv-av{width:72px;height:72px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font:700 30px "Unbounded",sans-serif;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.iv-k{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.iv h1{font:700 clamp(21px,5vw,26px)/1.25 "Unbounded",sans-serif;margin:8px 0 10px;text-wrap:balance}
+.iv p{margin:0 0 14px;color:var(--mut)}
+.iv-l{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;text-align:left}
+.iv-l li{padding:10px 12px 10px 38px;border-radius:12px;background:color-mix(in srgb,var(--ac) 8%,transparent);position:relative}
+.iv-l li:before{content:"✓";position:absolute;left:14px;color:var(--ac);font-weight:700}
+.iv-b,.iv-b2{display:block;text-decoration:none;border-radius:14px;padding:14px 16px;font-weight:700;margin-top:10px}
+.iv-b{color:#fff;background:linear-gradient(100deg,var(--ac),var(--ac2));box-shadow:0 12px 26px -12px var(--ac)}
+.iv-b2{color:var(--ac);border:1.5px solid var(--bd)}
+.iv-s{font-size:12.5px;margin-top:16px!important}

@@ -1,0 +1,94 @@
+:root{--hero:linear-gradient(120deg,#5A46DE,#2F6BEA);--bg:#F3F2FC;--card:#fff;--tx:#1C1E3F;--mut:#5F6388;--bd:#E2E1F3;--ac:#5A46DE;--ac2:#2F6BEA;--acl:#EEEBFD;--on:#fff;--ok:#16825D;--bad:#C2334D}
+:root[data-theme="dark"]{--bg:#0B0A1C;--card:#141233;--tx:#EEEBFF;--mut:#A6A2CC;--bd:#272358;--ac:#9C7BFF;--ac2:#3BA9F5;--acl:#221D52;--on:#fff;--ok:#6EE7B7;--bad:#FF7A8E;--hero:radial-gradient(900px 420px at 10% -20%,rgba(124,92,255,.62),transparent 60%),radial-gradient(760px 400px at 105% 0%,rgba(47,140,234,.42),transparent 62%),linear-gradient(120deg,#130F3A,#0E0B26 55%,#0B1430);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:var(--ac)}
+.hero{background:var(--hero);color:#fff;padding:28px 16px 80px;padding-top:calc(28px + env(safe-area-inset-top,0px))}
+.hero .in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 19px/1.2 Unbounded,"Golos Text",sans-serif}
+.logo img{width:32px;height:32px}
+.logo .lt{display:block;font:400 11.5px/1.2 "Golos Text",sans-serif;opacity:.78;margin-top:3px;letter-spacing:.01em}.logo .lw{display:flex;flex-direction:column}
+.hero a.back{color:#fff;font-weight:600;text-decoration:none;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:14px}
+.wrap{max-width:980px;margin:-56px auto 40px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(40,30,120,.08)}
+.narrow{max-width:440px;margin-left:auto;margin-right:auto}
+h1{font:600 24px/1.25 Unbounded,"Golos Text",sans-serif;margin:0 0 6px}
+h2{font:600 19px/1.3 Unbounded,"Golos Text",sans-serif;margin:0 0 10px}
+.mut{color:var(--mut)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=email],input[type=password],input[type=text]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:11px 13px}
+input:focus{outline:2px solid var(--ac);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mut)}
+.chk input{margin-top:4px;width:18px;height:18px;accent-color:var(--ac);flex:0 0 auto}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 "Golos Text",sans-serif;border:0;border-radius:13px;padding:13px 18px;cursor:pointer;text-decoration:none;background:linear-gradient(120deg,var(--ac),var(--ac2));color:var(--on)}
+button.sec,.btn.sec{background:var(--acl);color:var(--ac)}
+button.danger{background:transparent;color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 40%,var(--bd))}
+button:disabled{opacity:.55;cursor:default}
+.full{width:100%;margin-top:18px}
+.tabs{display:flex;background:var(--acl);border-radius:14px;padding:4px;margin:16px 0 4px}
+.tabs button{flex:1;background:transparent;color:var(--mut);padding:10px}
+.tabs button.on{background:var(--card);color:var(--ac);box-shadow:0 2px 8px rgba(40,30,120,.1)}
+.msg{margin-top:14px;padding:11px 13px;border-radius:12px;font-size:14px;display:none}
+.msg.err{display:block;background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+.msg.ok{display:block;background:color-mix(in srgb,var(--ok) 12%,var(--card));color:var(--ok)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:18px}
+.plan{border:1px solid var(--bd);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.plan.best{border:2px solid var(--ac);position:relative}
+.plan.best:before{content:"Популярный";position:absolute;top:-12px;left:18px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.price{font:600 30px/1 Unbounded,"Golos Text",sans-serif}
+.price small{font:500 14px "Golos Text",sans-serif;color:var(--mut)}
+.plan ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px;flex:1}
+.plan li{margin:4px 0}
+.now{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;background:var(--acl);color:var(--ac)}
+.meter{margin:8px 0}
+.meter .bar{height:8px;border-radius:9px;background:var(--acl);overflow:hidden;margin-top:4px}
+.meter .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin:24px 0}
+.legal{line-height:1.65}
+.legal h2{margin-top:26px}
+.legal .fill{background:#FFF3C4;color:#5b4500;border-radius:4px;padding:0 4px}
+@media (max-width:480px){.card{padding:18px}.price{font-size:26px}}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--bd);text-align:center}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp th:last-child,.cmp td:last-child{color:var(--ac);font-weight:700}
+
+.plan.ult{border:2px solid var(--tx);position:relative;background:linear-gradient(160deg,var(--card) 60%,color-mix(in srgb,var(--ac) 10%,var(--card)))}
+.plan.ult:before{content:"Самый полный";position:absolute;top:-12px;left:18px;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.plan.mx{border:2px solid transparent;position:relative;color:#fff;background:linear-gradient(150deg,#3B27B8,#5A46DE 50%,#2F6BEA) padding-box,linear-gradient(120deg,#9B7BFF,#3FB7FF) border-box}
+.plan.mx ul{color:rgba(255,255,255,.88)}.plan.mx .price small{color:rgba(255,255,255,.75)}
+.plan.mx:before{content:"ИИ решает ваши задачи";position:absolute;top:-12px;left:18px;background:linear-gradient(120deg,#C24CD8,#6A4CF0);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.plan.mx .pay{background:#fff;color:#4630CF}.plan.mx .pay.sec{background:rgba(255,255,255,.16);color:#fff}
+.plan.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 35%,transparent)}
+.plan .pay.sec{background:var(--acl);color:var(--ac)}
+[hidden]{display:none!important}
+
+input.code{font:600 28px/1.2 "Golos Text",sans-serif;letter-spacing:10px;text-align:center}
+input.code{width:100%;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:11px 13px;box-sizing:border-box}
+.logo{white-space:nowrap}
+@media (max-width:420px){.logo{font-size:16px;gap:8px}.logo img{width:28px;height:28px}.hero a.back{padding:5px 11px;font-size:13px;white-space:nowrap}}
+
+/* плавные переходы между страницами (Chrome, Edge, Safari 18+) и мягкое появление */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .22s ease both}
+::view-transition-new(root){animation:vt-in .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+.wrap>*{animation:rise-in .6s cubic-bezier(.2,.8,.2,1) both}
+.wrap>*:nth-child(2){animation-delay:.06s}.wrap>*:nth-child(3){animation-delay:.12s}
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}}
+button,.btn{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,filter .2s}
+button:not(:disabled):hover,.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--ac) 28%,transparent)}
+button:not(:disabled):active,.btn:active{transform:translateY(0) scale(.98)}
+.tabs button:hover,.tabs button:active{transform:none;box-shadow:none}
+.plan{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.wrap>*{animation:none}}
+
+/* v65: переключатель «светлая / ночная» тема (js/theme.js) */
+.thm{flex:0 0 auto;width:36px;height:34px;display:inline-grid;place-items:center;padding:0;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;cursor:pointer;transition:background .25s,transform .25s}
+.thm:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}.thm svg{display:block}
+.thm.lt{background:var(--card);border-color:var(--bd);color:var(--tx)}
+.hero .in>.thm{margin-left:8px}.hero .in .back{margin-left:auto}

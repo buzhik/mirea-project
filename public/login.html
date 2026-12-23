@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вход — Scorly: платформа подготовки к ОГЭ и ЕГЭ</title>
+<meta name="theme-color" content="#5A46DE">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script src="/js/blocked.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<style>
+@property --rg{syntax:"<angle>";inherits:false;initial-value:0deg}
+.rq{margin:6px 0 4px}
+.rq-t{font-weight:600;margin:4px 0 10px;display:flex;align-items:center;gap:8px}
+.rq-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rq-c{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;line-height:1.3;gap:6px;text-align:left;padding:14px 14px 13px;border-radius:18px;cursor:pointer;font:inherit;color:inherit;
+  border:2px solid transparent;background:linear-gradient(var(--card,#fff),var(--card,#fff)) padding-box,linear-gradient(var(--bd,#E1E3F3),var(--bd,#E1E3F3)) border-box;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:rqUp .55s cubic-bezier(.2,.8,.2,1) both}
+.rq-c:nth-child(2){animation-delay:.08s}
+.rq-c:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(58,48,170,.16)}
+.rq-c[aria-checked=true]{background:linear-gradient(var(--card,#fff),var(--card,#fff)) padding-box,conic-gradient(from var(--rg),#6A4CF0,#2F6BEA,#22A6D8,#C24CD8,#6A4CF0) border-box;box-shadow:0 14px 30px rgba(70,48,207,.22);animation:rqUp .55s cubic-bezier(.2,.8,.2,1) both,rqSpin 3.2s linear infinite}
+.rq-i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6A4CF0,#2F6BEA);box-shadow:0 8px 18px rgba(70,48,207,.28);transition:transform .3s}
+.rq-c[data-r=student] .rq-i{background:linear-gradient(135deg,#2F6BEA,#22A6D8)}
+.rq-c[aria-checked=true] .rq-i{transform:rotate(-6deg) scale(1.08)}
+.rq-c b{font-size:15.5px}
+.rq-c span.d{font-size:12.5px;line-height:1.4;color:var(--mut,#62688F)}
+.rq-ok{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6A4CF0,#2F6BEA);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.rq-c[aria-checked=true] .rq-ok{transform:scale(1)}
+.rq-n{font-size:12.5px;color:var(--mut,#62688F);margin:8px 0 0}
+@keyframes rqSpin{to{--rg:360deg}}
+@keyframes rqUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:380px){.rq-g{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rq-c,.rq-c[aria-checked=true]{animation:none}}
+
+/* ===== раскладка: слева — живая витрина, справа — форма ===== */
+html,body{min-height:100%}
+body{margin:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh;min-height:100svh;background:var(--bg)}
+.side{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(135deg,#4B36D6,#5A46DE 45%,#2F6BEA);display:flex;flex-direction:column;padding:28px clamp(22px,4vw,56px);padding-top:calc(28px + env(safe-area-inset-top,0px));min-height:100vh;min-height:100svh;box-sizing:border-box;position:sticky;top:0}
+.side .aur{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.side .aur i{position:absolute;border-radius:50%;opacity:.55}
+.side .aur i:nth-child(1){width:46vmax;height:46vmax;left:-16vmax;top:-18vmax;background:radial-gradient(closest-side,#9B7BFF,transparent);animation:dr1 20s ease-in-out infinite alternate}
+.side .aur i:nth-child(2){width:40vmax;height:40vmax;right:-18vmax;bottom:-14vmax;background:radial-gradient(closest-side,#28B4FF,transparent);animation:dr2 24s ease-in-out infinite alternate}
+.side .aur i:nth-child(3){width:26vmax;height:26vmax;left:35%;top:40%;background:radial-gradient(closest-side,#FF8AD8,transparent);opacity:.25;animation:dr1 28s ease-in-out infinite alternate-reverse}
+@keyframes dr1{to{transform:translate(8vmax,6vmax) scale(1.15)}}@keyframes dr2{to{transform:translate(-8vmax,-6vmax) scale(.9)}}
+.side:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 30% 30%,#000 15%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 30%,#000 15%,transparent 70%)}
+.sym{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sym span{position:absolute;font:600 var(--s,26px)/1 Unbounded,serif;opacity:.15;animation:fl var(--t,14s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes fl{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-30px) rotate(8deg)}}
+.side .logo{color:#fff}
+.side h2{font:600 clamp(26px,3vw,38px)/1.15 Unbounded,"Golos Text",sans-serif;margin:auto 0 14px;max-width:520px;letter-spacing:-.01em}
+.side h2 em{font-style:normal;background:linear-gradient(90deg,#7CFFB2,#5FD3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.side p.lead{opacity:.9;font-size:17px;max-width:470px;margin:0 0 22px}
+.perks{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px;max-width:460px}
+.perks li{display:flex;gap:12px;align-items:center;font-size:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:pin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i) * .1s)}
+.perks li i{font-style:normal;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+@keyframes pin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+/* мини-карточка: переворачивается сама */
+.flip{perspective:900px;width:min(330px,100%);height:120px;margin:0 0 auto}
+.flip .c{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:flp 7s cubic-bezier(.6,0,.2,1) infinite}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;justify-content:center;padding:14px 18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 18px 40px rgba(20,10,90,.3)}
+.flip .f{background:#fff;color:#2A2560}.flip .b{background:linear-gradient(135deg,#7CFFB2,#5FD3FF);color:#163a4a;transform:rotateY(180deg)}
+.flip small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.flip b{font:600 20px/1.3 "Golos Text",sans-serif;margin-top:4px}
+@keyframes flp{0%,38%{transform:rotateY(0)}50%,88%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.side .help{margin-top:22px;font-size:14px;opacity:.9;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.side .help a{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}
+.side .help a:hover{background:rgba(255,255,255,.25)}
+.main{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px 20px 24px;min-width:0}
+.main .card{width:min(460px,100%);box-sizing:border-box;padding:30px 28px;border-radius:24px;box-shadow:0 30px 70px rgba(50,30,160,.12);animation:rise-in .6s cubic-bezier(.2,.8,.2,1) both}
+.main .card h1{font:600 26px/1.2 Unbounded,"Golos Text",sans-serif;margin:0 0 6px}
+.main .foot{margin-top:18px}
+.tabs{position:relative}
+.tabs button{position:relative;z-index:1;transition:color .3s}
+.tabs button.on{background:transparent;box-shadow:none}
+.tabs .tk{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:var(--card);box-shadow:0 2px 10px rgba(40,30,120,.14);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.tabs.r .tk{transform:translateX(100%)}
+.pwrap{position:relative}
+.pwrap button.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;color:var(--mut);padding:6px 8px;font-size:13px;box-shadow:none;margin:0}
+.pwrap input{padding-right:64px}
+.ok-badge{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin:14px 0 0}
+.ok-badge i{font-style:normal;color:var(--ok)}
+@media (max-width:900px){
+  body{grid-template-columns:1fr}
+  .side{position:relative;min-height:0;padding-bottom:26px}
+  .side h2{margin:26px 0 8px;font-size:24px}.side p.lead{font-size:15px;margin-bottom:14px}
+  .perks,.flip{display:none}.side .help{margin-top:6px}
+  .main{padding:0 16px 24px;margin-top:-18px}
+  .main .card{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){.flip .c,.sym span,.side .aur i,.perks li{animation:none!important}}
+  .nm2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nm2 label{margin-top:12px}@media(max-width:380px){.nm2{grid-template-columns:1fr}}
+  .nmh{font-size:13px;color:var(--mut,#5F6388);margin:6px 0 0}.opt{font-weight:400;color:var(--mut,#5F6388)}
+:root[data-theme="dark"] .side{background:radial-gradient(900px 420px at 10% -20%,rgba(124,92,255,.62),transparent 60%),radial-gradient(760px 400px at 105% 0%,rgba(47,140,234,.42),transparent 62%),linear-gradient(120deg,#130F3A,#0E0B26 55%,#0B1430)}
+:root[data-theme="dark"] .side .aur i{opacity:.35}
+/* ===== v152 (дизайн): телефон — форма на первом экране, без резкого шва; отклик кнопки и ошибки ===== */
+.main .card button.full{position:relative;transition:transform .15s var(--ease,ease),filter .15s,box-shadow .2s}
+.main .card button.full:active:not(:disabled){transform:scale(.98)}
+.main .card button.full:disabled{color:transparent!important;opacity:1;cursor:progress}
+.main .card button.full:disabled::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:lgSpin .7s linear infinite}
+.msg.err,.msg.ok{animation:lgMsg .32s cubic-bezier(.2,.8,.2,1) both}
+.msg.err{border:1px solid color-mix(in srgb,var(--bad) 30%,transparent);display:flex;gap:9px;align-items:flex-start}
+.msg.err::before{content:"!";flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--bad);color:#fff;font:700 13px/1 "Golos Text",sans-serif;margin-top:1px}
+.card.lg-shake{animation:lgShake .36s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes lgSpin{to{transform:rotate(360deg)}}
+@keyframes lgMsg{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes lgShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (max-width:900px){
+  .side{padding:16px 20px 58px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+  .side:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;z-index:-1;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+  .side h2{margin:18px 0 4px;font-size:22px}.side h2 br{display:none}
+  .side p.lead{font-size:14px;margin:0;opacity:.85}
+  .side .help{display:none}
+  body{align-content:start}
+  .main{margin-top:-44px;position:relative;z-index:1;justify-content:flex-start}
+  .main .card{padding:22px 18px;border-radius:22px;box-shadow:0 20px 50px rgba(50,30,160,.16)}
+  .main .card h1{font-size:22px}
+}
+@media (max-width:420px){.side p.lead{display:none}.main .card #sub{font-size:14px;margin-bottom:12px}}
+@media (prefers-reduced-motion:reduce){.msg.err,.msg.ok,.card.lg-shake,.main .card button.full:disabled::after{animation:none}.main .card button.full:disabled{color:inherit!important}}
+</style>
+</head>
+<body>
+<aside class="side" aria-label="О сервисе">
+  <div class="aur"><i></i><i></i><i></i></div>
+  <div class="sym" aria-hidden="true"><span style="left:8%;top:24%;--s:34px;--t:13s">∫</span><span style="left:70%;top:12%;--s:26px;--t:16s;--dl:-4s">π</span><span style="left:58%;top:62%;--s:30px;--t:15s;--dl:-2s">√x</span><span style="left:84%;top:40%;--s:22px;--t:12s;--dl:-6s">Δ</span><span style="left:20%;top:80%;--s:24px;--t:14s;--dl:-7s">x²</span><span style="left:86%;top:84%;--s:24px;--t:17s;--dl:-3s">log₂</span></div>
+  <a class="logo" href="/welcome.html"><img src="/icons/icon.svg" alt=""><span class="lw">Scorly<span class="lt">подготовка к ОГЭ и ЕГЭ</span></span></a>
+  <h2 id="sh">С возвращением! <em>Продолжим</em> подготовку</h2>
+  <p class="lead" id="sl">Справочник, банк заданий, генератор вариантов и карточки для повторения — всё на месте.</p>
+  <ul class="perks" id="perks"></ul>
+  <div class="flip" aria-hidden="true"><div class="c"><div class="f"><small>Карточка · ЕГЭ</small><b>sin²α + cos²α = ?</b></div><div class="b"><small>Ответ</small><b>1 — основное тригонометрическое тождество</b></div></div></div>
+  <div class="help">Нашли ошибку или есть вопрос? <a href="https://t.me/nnyakimov" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>@nnyakimov</a></div>
+</aside>
+<div class="main">
+<main>
+  <div class="card">
+    <h1 id="h">Вход</h1>
+    <p class="mut" id="sub">Платформа подготовки к ОГЭ и ЕГЭ — для учеников и репетиторов.</p>
+    <div class="tabs" role="tablist"><span class="tk" aria-hidden="true"></span>
+      <button type="button" id="t-login" class="on" role="tab" aria-selected="true">Вход</button>
+      <button type="button" id="t-reg" role="tab" aria-selected="false">Регистрация</button>
+    </div>
+    <form id="f" novalidate>
+      <div class="rq" id="rq" hidden>
+        <div class="rq-t">Кто вы?</div>
+        <div class="rq-g" role="radiogroup" aria-label="Кто вы">
+          <button type="button" class="rq-c" data-r="student" id="role-student" role="radio" aria-checked="false"><span class="rq-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span class="rq-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
+            <b>Я ученик</b><span class="d">Готовлюсь к ОГЭ, ЕГЭ или учусь в школе: справочник, уроки, тренажёр</span></button>
+          <button type="button" class="rq-c" data-r="tutor" id="role-tutor" role="radio" aria-checked="false"><span class="rq-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span class="rq-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg></span>
+            <b>Я репетитор</b><span class="d">Ученики, расписание, оплаты — и все материалы для подготовки</span></button>
+        </div>
+        <p class="rq-n">Выбор делается один раз — от него зависит, какие разделы будут в вашем кабинете.</p>
+      </div>
+      <label for="email">Почта</label>
+      <input id="email" type="email" autocomplete="email" required placeholder="you@mail.ru">
+      <label for="pw">Пароль</label>
+      <div class="pwrap"><input id="pw" type="password" autocomplete="current-password" required minlength="8" placeholder="не короче 8 символов"><button type="button" class="eye" id="eye" aria-label="Показать пароль">показать</button></div>
+      <div id="regx" hidden>
+        <div class="nm2"><div><label for="fn">Имя</label><input id="fn" type="text" autocomplete="given-name" maxlength="40" placeholder="Анна"></div><div><label for="ln">Фамилия</label><input id="ln" type="text" autocomplete="family-name" maxlength="40" placeholder="Иванова"></div></div>
+        <p class="nmh">Так вас будут видеть репетитор или ученики — вместо почты.</p>
+        <label for="promo">Промокод <span class="opt">(если есть)</span></label>
+        <input id="promo" type="text" maxlength="32" autocomplete="off" placeholder="Например, DRUG-2027" style="text-transform:uppercase">
+        <label class="chk"><input type="checkbox" id="consent"> <span>Принимаю условия <a href="/legal/offer.html" target="_blank">оферты</a>.</span></label>
+        <label class="chk"><input type="checkbox" id="pdconsent"> <span>Даю <a href="/legal/consent.html" target="_blank">согласие на обработку персональных данных</a> (подробнее — в <a href="/legal/privacy.html" target="_blank">политике</a>). Если мне меньше 14 лет — согласие даёт родитель или законный представитель.</span></label>
+      </div>
+      <button class="full" id="go" type="submit">Войти</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+    <form id="tf" hidden novalidate>
+      <p style="margin:6px 0 0">🔐 Аккаунт защищён двухэтапным входом. Откройте приложение-аутентификатор на телефоне (Яндекс Ключ, Google Authenticator) и введите код для «Журнала репетитора».</p>
+      <label for="tcode">Код из приложения</label>
+      <input id="tcode" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="••••••">
+      <button class="full" id="tgo" type="submit">Войти</button>
+      <div class="msg" id="tmsg" role="alert"></div>
+      <p class="mut" style="font-size:14px;margin:14px 0 0">Нет доступа к телефону? Введите один из резервных кодов вида <b>xxxx-xxxx</b>.</p>
+      <p style="font-size:14px;margin:8px 0 0"><a href="#" id="tback">← Назад</a></p>
+    </form>
+    <form id="cf" hidden novalidate>
+      <p style="margin:6px 0 0">Мы отправили 6-значный код на <b id="cmail"></b>. Введите его, чтобы подтвердить почту и создать аккаунт.</p>
+      <label for="code">Код из письма</label>
+      <input id="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="••••••">
+      <button class="full" id="cgo" type="submit">Подтвердить и войти</button>
+      <div class="msg" id="cmsg" role="alert"></div>
+      <p class="mut" style="font-size:14px;margin:14px 0 0">Письма нет? Проверьте папку «Спам». <a href="#" id="cres">Отправить код ещё раз</a><span id="cwait"></span></p>
+      <p style="font-size:14px;margin:8px 0 0"><a href="#" id="cback">← Изменить почту</a></p>
+    </form>
+    <p class="mut" style="font-size:14px;margin:16px 0 0" id="forgot"><a href="#forgot" id="fl">Забыли пароль?</a></p>
+    <form id="ff" hidden novalidate>
+      <p class="mut" style="margin:14px 0 0">Введите почту, с которой регистрировались, — пришлём ссылку для нового пароля.</p>
+      <label for="femail">Почта</label>
+      <input id="femail" type="email" autocomplete="email" placeholder="you@mail.ru">
+      <button class="full" id="fgo" type="submit">Прислать ссылку</button>
+      <div class="msg" id="fmsg" role="alert"></div>
+      <p style="font-size:14px;margin:14px 0 0"><a href="#" id="fback">← Вернуться ко входу</a></p>
+    </form>
+  </div>
+  <p class="ok-badge"><i>●</i>Бесплатно, без карты. Данные хранятся на сервере в России.</p>
+  <p class="foot"><a href="/legal/privacy.html">Конфиденциальность</a> · <a href="/legal/offer.html">Оферта</a> · <a href="https://t.me/nnyakimov" target="_blank" rel="noopener">Поддержка в Telegram</a></p>
+</main>
+</div>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  // v133: приглашение репетитора /j/<токен> → ?join=: запоминаем, после входа или регистрации журнал свяжет ученика сам
+  try { const j = new URLSearchParams(location.search).get("join"); if (j && /^[A-Za-z0-9_-]{22}$/.test(j)) localStorage.setItem("join_token", j); } catch (e) {}
+  const next = (() => { const n = new URLSearchParams(location.search).get("next") || "/"; return n === "/" || /^\/[^/\\]/.test(n) ? n : "/"; })(); // v86: путь только внутри сайта (бэкслеш \ браузер превращает в /, поэтому режем и его)
+  let reg = /^#register/.test(location.hash) || /[?&]role=/.test(location.search);
+  let role = (location.search.match(/[?&]role=(student|tutor)/) || location.hash.match(/^#register-(student|tutor)/) || [])[1] || "";
+  function pick(r) { role = r; document.querySelectorAll(".rq-c").forEach((b) => b.setAttribute("aria-checked", b.dataset.r === r ? "true" : "false")); $("msg").className = "msg"; if (typeof side === "function" && reg) try { side(); } catch (e) {} }
+  document.querySelectorAll(".rq-c").forEach((b) => b.onclick = () => pick(b.dataset.r));
+  if (role) pick(role);
+  const PERKS = {
+    login: [["📘", "Справочник ОГЭ и ЕГЭ по номерам 2027 года"], ["🃏", "Карточки для повторения формул и теорем"], ["✨", "Генератор вариантов с решениями"]],
+    student: [["🎯", "Задание дня и прогресс на главной"], ["✍️", "«Прорешай сам» к каждой формуле"], ["🃏", "Метод карточек: формулы и теоремы"], ["📷", "Похожие задачи по фото"]],
+    tutor: [["👥", "Ученики, расписание и оплаты"], ["✨", "Варианты ОГЭ и ЕГЭ за минуту"], ["🖨️", "Печать: задания ученику, ответы вам"], ["📈", "Программа и прогресс учеников"]],
+  };
+  function side() {
+    const k = !reg ? "login" : role === "tutor" ? "tutor" : "student";
+    $("sh").innerHTML = !reg ? "С возвращением! <em>Продолжим</em> подготовку" : role === "tutor" ? "Журнал, который <em>считает за вас</em>" : role === "student" ? "Готовься к экзамену <em>в своём темпе</em>" : "Один сервис — <em>два кабинета</em>";
+    $("sl").textContent = !reg ? "Справочник, банк заданий, генератор вариантов и карточки для повторения — всё на месте." : role === "tutor" ? "Ведите учеников и готовьте материалы к урокам в одном месте." : role === "student" ? "Теория по номерам, тренажёр и карточки — бесплатно и без карты." : "Выберите справа, кто вы, — и получите кабинет под свою задачу.";
+    $("perks").innerHTML = PERKS[k].map((p, i) => `<li style="--i:${i}"><i>${p[0]}</i>${p[1]}</li>`).join("");
+  }
+  $("eye").onclick = () => { const v = $("pw").type === "password"; $("pw").type = v ? "text" : "password"; $("eye").textContent = v ? "скрыть" : "показать"; };
+  function mode(r){
+    reg = r; document.querySelector(".tabs").classList.toggle("r", !!r); side();
+    $("t-login").classList.toggle("on", !r); $("t-reg").classList.toggle("on", r);
+    $("t-login").setAttribute("aria-selected", !r); $("t-reg").setAttribute("aria-selected", r);
+    $("h").textContent = r ? "Регистрация" : "Вход";
+    $("go").textContent = r ? "Создать аккаунт" : "Войти";
+    $("regx").hidden = !r; $("rq").hidden = !r; $("forgot").hidden = r;
+    $("pw").autocomplete = r ? "new-password" : "current-password";
+    $("msg").className = "msg";
+  }
+  function forgot(on) {
+    $("f").hidden = on; $("ff").hidden = !on; document.querySelector(".tabs").hidden = on; $("forgot").hidden = on;
+    $("h").textContent = on ? "Восстановление пароля" : reg ? "Регистрация" : "Вход";
+    if (on) { $("femail").value = $("email").value; $("fmsg").className = "msg"; $("femail").focus(); }
+  }
+  $("fl").onclick = (e) => { e.preventDefault(); forgot(true); };
+  $("fback").onclick = (e) => { e.preventDefault(); forgot(false); mode(false); };
+  $("ff").onsubmit = async (e) => {
+    e.preventDefault(); const msg = $("fmsg"), b = $("fgo"), email = $("femail").value.trim();
+    if (!email) { msg.textContent = "Введите почту"; msg.className = "msg err"; return; }
+    b.disabled = true;
+    try {
+      const r = await fetch("/api/auth/forgot", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-requested-with": "tutor" }, body: JSON.stringify({ email }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.message || "Не получилось, попробуйте ещё раз");
+      msg.textContent = "Если аккаунт с такой почтой есть, мы отправили письмо со ссылкой. Проверьте почту и папку «Спам». Ссылка действует 1 час."; msg.className = "msg ok";
+    } catch (err) { msg.textContent = err.message === "Failed to fetch" ? "Нет связи с сервером" : err.message; msg.className = "msg err"; }
+    finally { b.disabled = false; }
+  };
+  if (location.hash === "#forgot") forgot(true);
+  // ---- шаг 2 регистрации: код из письма ----
+  const post = async (url, body) => { const r = await fetch(url, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-requested-with": "tutor" }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.message || "Не получилось, попробуйте ещё раз"); return j; };
+  let cEmail = "", cT = 0;
+  function waitResend(sec) { clearInterval(cT); const a = $("cres"), w = $("cwait"); a.hidden = true; let n = sec;
+    const tick = () => { if (n <= 0) { clearInterval(cT); a.hidden = false; w.textContent = ""; return; } w.textContent = ` Новый код — через ${n} с.`; n--; }; tick(); cT = setInterval(tick, 1000); }
+  function codeStep(email) {
+    cEmail = email; $("f").hidden = true; document.querySelector(".tabs").hidden = true; $("forgot").hidden = true; $("cf").hidden = false;
+    $("h").textContent = "Подтвердите почту"; $("sub").hidden = true; $("cmail").textContent = email; $("code").value = ""; $("cmsg").className = "msg"; $("code").focus(); waitResend(60);
+  }
+  $("code").addEventListener("input", () => { const v = $("code").value.replace(/\D/g, "").slice(0, 6); $("code").value = v; if (v.length === 6) $("cf").requestSubmit(); });
+  $("cf").onsubmit = async (e) => {
+    e.preventDefault(); const msg = $("cmsg"), b = $("cgo"), code = $("code").value.replace(/\D/g, "");
+    if (code.length !== 6) { msg.textContent = "Введите 6 цифр из письма"; msg.className = "msg err"; return; }
+    b.disabled = true;
+    try { await post("/api/auth/register/verify", { email: cEmail, code }); location.replace("/?welcome=1"); }
+    catch (err) { msg.textContent = err.message === "Failed to fetch" ? "Нет связи с сервером" : err.message; msg.className = "msg err"; $("code").select(); }
+    finally { b.disabled = false; }
+  };
+  $("cres").onclick = async (e) => { e.preventDefault(); const msg = $("cmsg");
+    try { await post("/api/auth/register/resend", { email: cEmail }); msg.textContent = "Отправили новый код — он действует 15 минут."; msg.className = "msg ok"; waitResend(60); }
+    catch (err) { msg.textContent = err.message; msg.className = "msg err"; } };
+  $("cback").onclick = (e) => { e.preventDefault(); clearInterval(cT); $("cf").hidden = true; $("f").hidden = false; document.querySelector(".tabs").hidden = false; $("sub").hidden = false; mode(true); $("email").focus(); };
+  let tEmail = "", tPw = "";
+  function twoStep(email, password) {
+    tEmail = email; tPw = password; $("f").hidden = true; document.querySelector(".tabs").hidden = true; $("sub").hidden = true; $("tf").hidden = false; $("tmsg").className = "msg"; $("tcode").value = ""; setTimeout(() => $("tcode").focus(), 50);
+  }
+  $("tf").onsubmit = async (e) => {
+    e.preventDefault(); const msg = $("tmsg"), b = $("tgo"), code = $("tcode").value.trim();
+    if (!/^\d{6}$/.test(code.replace(/\s/g, "")) && !/^[a-z0-9]{4}-?[a-z0-9]{4}$/i.test(code)) { msg.textContent = "Введите 6 цифр из приложения или резервный код"; msg.className = "msg err"; return; }
+    b.disabled = true;
+    try { await post("/api/auth/login", { email: tEmail, password: tPw, code: code.replace(/\s/g, "") }); tPw = ""; location.replace(next); }
+    catch (err) { msg.textContent = err.message === "Failed to fetch" ? "Нет связи с сервером" : err.message; msg.className = "msg err"; $("tcode").select(); }
+    finally { b.disabled = false; }
+  };
+  $("tback").onclick = (e) => { e.preventDefault(); tPw = ""; $("tf").hidden = true; $("f").hidden = false; document.querySelector(".tabs").hidden = false; $("sub").hidden = false; mode(false); };
+  $("t-login").onclick = () => mode(false);
+  $("t-reg").onclick = () => mode(true);
+  mode(reg);
+  try { const pq = new URLSearchParams(location.search).get("promo"); if (pq) { $("promo").value = pq; localStorage.setItem("promo", pq); } } catch (e) {}
+  fetch("/api/me", { credentials: "same-origin" }).then((r) => { if (r.ok) location.replace(next); }).catch(() => {});
+  $("f").onsubmit = async (e) => {
+    e.preventDefault();
+    const msg = $("msg"), go = $("go"), email = $("email").value.trim(), password = $("pw").value;
+    msg.className = "msg";
+    if (!email || !password) { msg.textContent = "Введите почту и пароль"; msg.className = "msg err"; return; }
+    if (reg && !role) { msg.textContent = "Выберите, кто вы: ученик или репетитор"; msg.className = "msg err"; $("rq").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const fn = $("fn").value.trim(), ln = $("ln").value.trim(), NM = /^[\p{L}][\p{L}\p{M} '’-]*$/u;
+    if (reg && (!fn || !ln)) { msg.textContent = "Укажите имя и фамилию — так вас увидят ученики или репетитор"; msg.className = "msg err"; (fn ? $("ln") : $("fn")).focus(); return; }
+    if (reg && (!NM.test(fn) || !NM.test(ln))) { msg.textContent = "Имя и фамилия — только буквы (можно с дефисом)"; msg.className = "msg err"; return; }
+    if (reg && password.length < 8) { msg.textContent = "Пароль — не короче 8 символов"; msg.className = "msg err"; return; }
+    if (reg && !$("consent").checked) { msg.textContent = "Отметьте, что принимаете условия оферты"; msg.className = "msg err"; return; }
+    if (reg && !$("pdconsent").checked) { msg.textContent = "Отметьте согласие на обработку персональных данных"; msg.className = "msg err"; return; }
+    go.disabled = true; let left = false;
+    try {
+      const r = await fetch(reg ? "/api/auth/register" : "/api/auth/login", {
+        method: "POST", credentials: "same-origin",
+        headers: { "content-type": "application/json", "x-requested-with": "tutor" },
+        body: JSON.stringify({ email, password, consent: reg ? $("consent").checked : undefined, pd: reg ? $("pdconsent").checked : undefined, role: reg ? role : undefined, firstName: reg ? fn : undefined, lastName: reg ? ln : undefined }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.message || "Не получилось, попробуйте ещё раз");
+      if (reg) { const pc = $("promo").value.trim(); try { if (pc) localStorage.setItem("promo", pc); } catch (e) {} } // v74: промокод применится сам на главной сразу после регистрации
+      if (j.needCode) return codeStep(email);
+      if (j.need2fa) return twoStep(email, password);
+      left = true; location.replace(reg ? "/?welcome=1" : next); // v152: кнопка остаётся с индикатором до перехода
+    } catch (err) {
+      msg.textContent = err.message === "Failed to fetch" ? "Нет связи с сервером" : err.message; msg.className = "msg err";
+      const cd = go.closest(".card"); if (cd) { cd.classList.remove("lg-shake"); void cd.offsetWidth; cd.classList.add("lg-shake"); } // v152: короткое «нет» — ошибку видно сразу
+    } finally { if (!left) go.disabled = false; }
+  };
+})();
+</script>
+<script src="/js/theme.js"></script>
+</body>
+</html>

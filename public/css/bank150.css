@@ -1,0 +1,79 @@
+/* v150. Прогресс ученика в банке заданий: полоска на плитке номера, чипы «Все / Не решал / Решено / Ошибки», «Решать подряд», ввод ответа на телефоне. */
+
+/* полоска прогресса на плитке номера */
+.bk-tile .bp-tile{display:flex;flex-direction:column;gap:5px;width:100%;margin-top:6px}
+.bp-bar{display:flex;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ac) 10%,var(--line));overflow:hidden}
+.bp-bar i{display:block;height:100%;transition:width .5s var(--ease,ease)}
+.bp-bar i.ok{background:linear-gradient(90deg,var(--good),color-mix(in srgb,var(--good) 70%,#3FC6F0))}
+.bp-bar i.no{background:color-mix(in srgb,var(--bad) 70%,var(--card))}
+.bp-cap{font-size:11.5px;color:var(--mut);line-height:1.2}
+.bp-cap b{color:var(--good);font-weight:700}
+.bp-cap em{font-style:normal;color:var(--bad)}
+.bk-tile .bp-tile.full .bp-cap{color:var(--good);font-weight:600}
+.bk-tile:has(.bp-tile.full){border-color:color-mix(in srgb,var(--good) 45%,var(--bd))}
+
+/* метка у задания */
+.bp-my{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.bp-my.done{background:var(--goodl);color:var(--good)}
+.bp-my.wrong{background:var(--badl);color:var(--bad)}
+.bk-card:has(.bp-my.done){border-left:3px solid var(--good)}
+.bk-card:has(.bp-my.wrong){border-left:3px solid var(--bad)}
+
+/* чипы фильтра и кнопка «Решать подряд» */
+.bp-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.bp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bp-chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.bp-chip b{font-size:12px;font-weight:700;min-width:20px;padding:1px 6px;border-radius:99px;background:var(--card);color:var(--mut);text-align:center}
+.bp-chip:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
+.bp-chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.bp-chip.on b{background:rgba(255,255,255,.22);color:#fff}
+.bp-chip.done.on{background:var(--good);border-color:var(--good)}
+.bp-chip.wrong.on{background:var(--bad);border-color:var(--bad)}
+.bp-chip.wrong:not(.on) b{color:var(--bad)}
+.bp-side{display:flex;align-items:center;gap:12px;margin-left:auto}
+.bp-pc{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;color:var(--good)}
+.bp-ring{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--good) calc(var(--p)*1%),color-mix(in srgb,var(--ac) 12%,var(--line)) 0);-webkit-mask:radial-gradient(circle,transparent 6px,#000 7px);mask:radial-gradient(circle,transparent 6px,#000 7px)}
+.bp-run{font-weight:700;padding:9px 16px;border-radius:12px;white-space:nowrap}
+.bp-run[disabled]{opacity:.55;cursor:default}
+
+/* режим «Решать подряд» */
+.bp-runh{background:linear-gradient(180deg,color-mix(in srgb,var(--acl) 70%,var(--card)),var(--card))}
+.bp-rt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bp-rt h2{margin:4px 0 2px;font-size:20px}
+.bp-kick{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ac)}
+.bp-rs{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13.5px;color:var(--mut)}
+.bp-rs .ok{color:var(--good);font-weight:700}.bp-rs .no{color:var(--bad);font-weight:700}
+.bp-rbar{height:8px;border-radius:99px;margin-top:10px;background:color-mix(in srgb,var(--ac) 10%,var(--line));overflow:hidden}
+.bp-rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--good));border-radius:99px;transition:width .6s var(--ease,ease)}
+.bp-step{font-size:13px;margin:4px 4px 0}
+.bk-run .bk-card{animation:bpIn .35s var(--ease,ease)}
+@keyframes bpIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bp-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+.bp-nav button{padding:11px 20px;border-radius:12px;font-weight:600}
+.bp-fin{text-align:center;padding:30px 20px}
+.bp-fin-i{font-size:44px;line-height:1}
+.bp-fin h3{margin:12px 0 6px;font-size:19px}
+.bp-fin-b{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.bp-wait{text-align:center;padding:30px}
+
+/* ответ: крупное поле, на телефоне — цифровая клавиатура и кнопки «−» и «,» */
+.bk .hp-chk input.bp-num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bp-keys{display:inline-flex;gap:6px}
+.bp-keys button{min-width:44px;height:44px;padding:0;border-radius:12px;font-size:20px;font-weight:700;background:var(--acl);color:var(--ac);border:1px solid transparent}
+@media (max-width:600px){
+  .bp-row{flex-direction:column;align-items:stretch}
+  .bp-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+  .bp-chip{flex-direction:column;gap:2px;justify-content:center;padding:6px 2px;border:0;border-radius:10px;font-size:12px;background:transparent;line-height:1.15}
+  .bp-chip b{background:transparent;padding:0;font-size:13px}
+  .bp-side{margin-left:0;justify-content:space-between}
+  .bp-run{flex:1;padding:12px 14px;font-size:15px}
+  .bk .hp-chk{display:grid;grid-template-columns:1fr auto;gap:8px}
+  .bk .hp-chk input{max-width:none;min-height:48px;font-size:17px;padding:10px 14px;border-radius:12px}
+  .bk .hp-chk:has(.bp-keys) input{grid-column:1}
+  .bk .hp-chk .bp-keys{grid-column:2}
+  .bk .hp-chk button[type=submit],.bk .hp-chk button[type=button]:not(.bp-keys button){grid-column:1/-1;min-height:46px}
+  .bp-rt h2{font-size:18px}
+  .bp-nav{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin-right:62px;z-index:5;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--sh2)}
+  .bp-nav button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.bk-run .bk-card{animation:none}.bp-bar i,.bp-rbar i{transition:none}}

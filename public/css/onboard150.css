@@ -1,0 +1,47 @@
+/* v150. Первый вход ученика (public/js/onboard150.js): окно на три шага. Телефон — снизу листом, компьютер — по центру. */
+html.ob-lock,html.ob-lock body{overflow:hidden}
+#ob150.ob-back{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:rgba(13,14,34,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:obFade .25s ease both}
+#ob150 .ob-card{width:100%;max-width:560px;max-height:min(92vh,760px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--tx,#1C1E3F);border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(20,10,80,.3);padding-bottom:env(safe-area-inset-bottom,0px);animation:obUp .35s cubic-bezier(.2,.8,.2,1) both;font-family:var(--f-ui,"Golos Text",system-ui,sans-serif)}
+#ob150 .ob-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 4px}
+#ob150 .ob-dots{display:flex;gap:6px}#ob150 .ob-dots i{width:28px;height:6px;border-radius:99px;background:var(--line,#ECEEF8);transition:background .3s}#ob150 .ob-dots i.on{background:var(--ac,#5A46DE)}
+#ob150 .ob-skip{border:0;background:transparent;color:var(--mut,#62688F);font:600 14.5px/1.2 var(--f-ui,"Golos Text",system-ui,sans-serif);padding:8px 10px;border-radius:10px;cursor:pointer;min-height:40px}
+#ob150 .ob-skip:hover{background:var(--acl,#EEEBFF)}
+#ob150 .ob-body{overflow:auto;padding:6px 16px 8px;overscroll-behavior:contain}
+#ob150 h2{font:600 22px/1.2 var(--f-dis,"Unbounded",sans-serif);margin:6px 0 6px;text-wrap:balance}
+#ob150 .ob-sub{color:var(--mut,#62688F);margin:0 0 14px;font-size:15px;line-height:1.45}
+#ob150 .ob-g{margin-bottom:12px}
+#ob150 .ob-gl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut,#62688F);margin-bottom:6px}
+#ob150 .ob-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+#ob150 .ob-o{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:11px 12px;border-radius:14px;border:1.5px solid var(--bd,#E1E3F3);background:var(--card,#fff);color:var(--tx,#1C1E3F);font:inherit;cursor:pointer;min-height:56px;transition:border-color .2s,box-shadow .2s,background .2s}
+#ob150 .ob-o b{font-size:15.5px}#ob150 .ob-o small{color:var(--mut,#62688F);font-size:13px}
+#ob150 .ob-o:hover{border-color:color-mix(in srgb,var(--ac,#5A46DE) 50%,var(--bd,#E1E3F3))}
+#ob150 .ob-o.on{border-color:var(--ac,#5A46DE);background:var(--acl,#EEEBFF);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac,#5A46DE) 16%,transparent)}
+#ob150 .ob-lv{border-radius:16px;padding:12px 14px;margin:0 0 14px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac,#5A46DE) 14%,var(--card,#fff)),var(--acl,#EEEBFF));border:1px solid color-mix(in srgb,var(--ac,#5A46DE) 25%,var(--bd,#E1E3F3))}
+#ob150 .ob-lvh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13.5px}#ob150 .ob-lvh span{color:var(--mut,#62688F)}
+#ob150 .ob-lvr{display:flex;align-items:baseline;gap:8px;margin:4px 0 6px;flex-wrap:wrap}
+#ob150 .ob-big{font:700 26px/1 var(--f-dis,"Unbounded",sans-serif);color:var(--ac,#5A46DE)}
+#ob150 .ob-lvw{font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ob150 .ob-lvw i{font-style:normal;font-weight:700;font-size:13px;background:var(--card,#fff);border-radius:99px;padding:2px 9px;color:var(--bad,#D2344F)}
+#ob150 .ob-marks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#ob150 .ob-m{align-items:center;text-align:center;padding:16px 8px}#ob150 .ob-m b{font:700 24px var(--f-dis,"Unbounded",sans-serif)}
+#ob150 .ob-goal{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
+#ob150 .ob-goal output{font:700 48px/1 var(--f-dis,"Unbounded",sans-serif);color:var(--ac,#5A46DE);font-variant-numeric:tabular-nums}
+#ob150 .ob-goal span{color:var(--mut,#62688F)}
+#ob150 .ob-range{width:100%;accent-color:var(--ac,#5A46DE);height:32px;margin:6px 0 0}
+#ob150 .ob-ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut,#62688F)}
+#ob150 .ob-presets{display:flex;gap:8px;margin-top:12px}
+#ob150 .ob-chip{border:1.5px solid var(--bd,#E1E3F3);background:transparent;color:var(--tx,#1C1E3F);border-radius:999px;padding:8px 14px;font:600 14.5px/1.2 var(--f-ui,"Golos Text",system-ui,sans-serif);cursor:pointer;min-height:40px}
+#ob150 .ob-chip.on{border-color:var(--ac,#5A46DE);background:var(--acl,#EEEBFF);color:var(--ac,#5A46DE)}
+#ob150 .ob-daily{display:grid;gap:8px}
+#ob150 .ob-d{flex-direction:row;align-items:center;gap:12px}
+#ob150 .ob-dn{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 18px var(--f-dis,"Unbounded",sans-serif);background:var(--acl,#EEEBFF);color:var(--ac,#5A46DE)}
+#ob150 .ob-d.on .ob-dn{background:var(--ac,#5A46DE);color:#fff}
+#ob150 .ob-d>span:last-child{display:flex;flex-direction:column}
+#ob150 .ob-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 16px;border-top:1px solid var(--line,#ECEEF8)}
+#ob150 .ob-next{border:0;border-radius:14px;padding:13px 22px;min-height:48px;font:700 16px/1.2 var(--f-ui,"Golos Text",system-ui,sans-serif);color:#fff;background:var(--ac,#5A46DE);cursor:pointer;box-shadow:0 10px 24px -12px var(--ac,#5A46DE)}
+#ob150 .ob-next:disabled{opacity:.6}
+#ob150 .ob-back-b{border:1.5px solid var(--bd,#E1E3F3);background:transparent;color:var(--tx,#1C1E3F);border-radius:14px;padding:11px 16px;min-height:48px;font:600 15px/1.2 var(--f-ui,"Golos Text",system-ui,sans-serif);cursor:pointer}
+#ob150 button:focus-visible{outline:3px solid color-mix(in srgb,var(--ac,#5A46DE) 55%,transparent);outline-offset:2px}
+@media (min-width:640px){#ob150.ob-back{align-items:center;padding:24px}#ob150 .ob-card{border-radius:24px;box-shadow:0 30px 80px rgba(20,10,80,.35)}#ob150 .ob-top{padding:20px 22px 4px}#ob150 .ob-body{padding:6px 22px 10px}#ob150 .ob-foot{padding:14px 22px 20px}#ob150 h2{font-size:24px}}
+@keyframes obFade{from{opacity:0}}@keyframes obUp{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){#ob150.ob-back,#ob150 .ob-card{animation:none}}

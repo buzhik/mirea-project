@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новый пароль — Scorly</title>
+<meta name="theme-color" content="#5A46DE">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script src="/js/blocked.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="hero"><div class="in"><a class="logo" href="/"><img src="/icons/icon.svg" alt="">Scorly</a></div></header>
+<main class="wrap">
+  <div class="card narrow">
+    <h1>Новый пароль</h1>
+    <form id="f" novalidate>
+      <label for="pw">Новый пароль</label>
+      <input id="pw" type="password" autocomplete="new-password" minlength="8" placeholder="не короче 8 символов">
+      <label for="pw2">Повторите пароль</label>
+      <input id="pw2" type="password" autocomplete="new-password" minlength="8">
+      <button class="full" id="go" type="submit">Сохранить и войти</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+    <p class="mut" style="font-size:14px;margin:16px 0 0"><a href="/login.html#forgot">Запросить ссылку ещё раз</a></p>
+  </div>
+</main>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const token = new URLSearchParams(location.search).get("t") || "";
+  history.replaceState(null, "", "/reset.html"); // убираем секретную ссылку из адресной строки и истории
+  if (!token) { $("msg").textContent = "В ссылке нет кода восстановления. Запросите новую ссылку."; $("msg").className = "msg err"; $("go").disabled = true; }
+  $("f").onsubmit = async (e) => {
+    e.preventDefault(); const msg = $("msg"), pw = $("pw").value;
+    if (pw.length < 8) { msg.textContent = "Пароль — не короче 8 символов"; msg.className = "msg err"; return; }
+    if (pw !== $("pw2").value) { msg.textContent = "Пароли не совпадают"; msg.className = "msg err"; return; }
+    $("go").disabled = true;
+    try {
+      const r = await fetch("/api/auth/reset", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-requested-with": "tutor" }, body: JSON.stringify({ token, password: pw }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.message || "Не получилось, попробуйте ещё раз");
+      if (j.login) { msg.textContent = "Пароль изменён. Войдите — понадобится код из приложения на телефоне."; msg.className = "msg ok"; setTimeout(() => location.replace("/login.html"), 1600); return; }
+      msg.textContent = "Пароль изменён. Открываем журнал…"; msg.className = "msg ok"; setTimeout(() => location.replace("/"), 900);
+    } catch (err) { msg.textContent = err.message === "Failed to fetch" ? "Нет связи с сервером" : err.message; msg.className = "msg err"; $("go").disabled = false; }
+  };
+})();
+</script>
+<script src="/js/theme.js"></script>
+</body>
+</html>
